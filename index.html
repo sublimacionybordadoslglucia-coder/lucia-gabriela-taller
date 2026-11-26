@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lucia Gabriela Sublimación y Bordados en La Concepción, estado Zulia. Confección, bordados de alta densidad y sublimación. Entrando por la Av. Bolívar hacia la Iglesia Católica Santa Mónica, frente al IVSS.">
+    <meta name="keywords" content="Lucia Gabriela Sublimación y Bordados, La Concepción Zulia, Av. Bolívar, Iglesia Santa Mónica, frente al IVSS, bordados Zulia, sublimación Zulia, uniformes escolares">
+    <title id="page-title">Lucia Gabriela Sublimación y Bordados — Confección, Bordados y Sublimación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                            serif: ['Cormorant Garamond', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        :root {
+            --color-primary: #0C4A6E;
+            --color-primary-light: #0284C7;
+            --color-accent: #D97706;
+            --color-bg: #F6F4EF;
+            --theme-card-bg: rgba(255, 255, 255, 0.92);
+            --theme-card-border: rgba(15, 23, 42, 0.08);
+            --theme-badge-bg: rgba(217, 119, 6, 0.12);
+            --theme-badge-text: #92400E;
+            --theme-badge-border: rgba(217, 119, 6, 0.32);
+            --theme-pattern: radial-gradient(rgba(12, 74, 110, 0.14) 1.25px, transparent 1.25px);
+            --theme-pattern-size: 36px 36px;
+            --theme-pattern-opacity: 0.35;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: #0F172A;
+            transition: background-color 0.45s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        @keyframes driftPattern {
+            0% {
+                background-position: 0 0, 0 0;
+            }
+            100% {
+                background-position: 120px 120px, -120px 120px;
+            }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes slowSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .theme-pattern-overlay {
+            background-image: var(--theme-pattern);
+            background-size: var(--theme-pattern-size, 36px 36px);
+            opacity: var(--theme-pattern-opacity, 0.35);
+            animation: driftPattern 28s linear infinite;
+            pointer-events: none;
+        }
+
+        .theme-scene-card {
+            background: var(--theme-card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--theme-card-border);
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: all 0.35s ease;
+        }
+
+        .theme-badge-accent {
+            background: var(--theme-badge-bg);
+            color: var(--theme-badge-text);
+            border-color: var(--theme-badge-border);
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 40px -16px rgba(15, 23, 42, 0.22);
+            border-color: var(--theme-badge-border);
+        }
+
+        .floating-motif {
+            animation: floatGentle 4.5s ease-in-out infinite;
+        }
+
+        .spin-slow {
+            animation: slowSpin 24s linear infinite;
+        }
+
+        @keyframes fallSnow {
+            0% {
+                transform: translateY(-24px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(360px) translateX(18px) rotate(220deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes swingOrnament {
+            0%, 100% {
+                transform: rotate(-7deg);
+            }
+            50% {
+                transform: rotate(7deg);
+            }
+        }
+
+        @keyframes windowGlow {
+            0%, 100% {
+                opacity: 0.55;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .snow-particle {
+            animation: fallSnow var(--fall-dur, 7s) linear infinite;
+            animation-delay: var(--fall-delay, 0s);
+        }
+
+        .ornament-swing {
+            transform-origin: top center;
+            animation: swingOrnament 3.6s ease-in-out infinite;
+        }
+
+        .window-twinkle {
+            animation: windowGlow 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Toast de notificaciones -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-2.5 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-3 min-w-0 group">
+                <div class="relative shrink-0">
+                    <img id="nav-logo-img"
+                         src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=180&q=80"
+                         onerror="this.src='https://placehold.co/80x80/0C4A6E/FFFFFF?text=LG'"
+                         alt="Logo"
+                         class="w-11 h-11 rounded-2xl object-cover ring-2 ring-amber-400/40 shadow-xs group-hover:scale-105 transition">
+                </div>
+                <div class="min-w-0">
+                    <span id="nav-brand-name" class="font-display font-extrabold text-sm sm:text-base text-slate-900 block truncate tracking-tight">
+                        Lucia Gabriela Sublimación y Bordados
+                    </span>
+                    <span id="nav-brand-tagline" class="text-[11px] font-medium text-slate-500 hidden sm:block truncate">
+                        Confección • Bordados • Sublimación
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#beneficios" class="hover:text-slate-950 transition relative py-1">Servicios</a>
+                <a href="#catalogo" class="hover:text-slate-950 transition relative py-1">Catálogo</a>
+                <a href="#contacto" class="hover:text-slate-950 transition relative py-1">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button"
+                        onclick="abrirModalCliente()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300/90 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer">
+                    <i class="fa-regular fa-user text-slate-600"></i>
+                    <span id="client-auth-label">Acceso Clientes</span>
+                    <span id="client-session-badge" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+                </button>
+                <button type="button"
+                        onclick="abrirWhatsAppCotizacion(null)"
+                        style="background: linear-gradient(135deg, #059669 0%, #10B981 100%);"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold transition shadow-sm hover:opacity-95 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Portada / Hero con Logo y Escena Temática Estatal -->
+        <section class="relative overflow-hidden border-b border-slate-200/60">
+            <div class="theme-pattern-overlay absolute inset-0 z-0"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span id="hero-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/90 text-slate-800 border border-slate-200/80 shadow-2xs">
+                                <i class="fa-solid fa-sparkles text-amber-500"></i>
+                                <span>Producción Propia • Pedidos al Mayor y Detal</span>
+                            </span>
+                            <span class="theme-badge-accent inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-2xs">
+                                <i id="seasonal-icon" class="fa-solid fa-sun"></i>
+                                <span id="seasonal-theme-label">Sol del Zulia</span>
+                                <span id="seasonal-subtext" class="font-medium opacity-80 hidden sm:inline">• Lago, sol y tradición textil</span>
+                            </span>
+                        </div>
+
+                        <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.08]">
+                            Prendas con alma, <span class="font-serif italic font-bold text-transparent bg-clip-text" style="background-image: linear-gradient(135deg, var(--color-primary), var(--color-accent));">bordados precisos</span> y sublimación vibrante.
+                        </h1>
+
+                        <p id="hero-subtitle" class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                            Fabricamos uniformes escolares y empresariales, bordamos logotipos de alta densidad y sublimamos artículos personalizados con acabados duraderos.
+                        </p>
+
+                        <!-- Tarjeta de Logo en la Portada -->
+                        <div class="theme-scene-card p-4 sm:p-5 rounded-3xl flex items-center gap-4 max-w-xl">
+                            <div class="relative shrink-0">
+                                <img id="hero-logo-img"
+                                     src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=240&q=80"
+                                     onerror="this.src='https://placehold.co/120x120/0C4A6E/FFFFFF?text=LOGO'"
+                                     alt="Logo del taller"
+                                     class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-2 ring-amber-400/50 shadow-sm">
+                                <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] shadow-xs">
+                                    <i class="fa-solid fa-crown"></i>
+                                </span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Identidad del Taller</span>
+                                    <span id="hero-state-label" class="theme-badge-accent text-[11px] font-bold px-2.5 py-0.5 rounded-full border">Zulia • Maracaibo</span>
+                                </div>
+                                <p id="hero-logo-title" class="font-display font-extrabold text-base sm:text-lg text-slate-900 truncate mt-1">
+                                    Lucia Gabriela Sublimación y Bordados
+                                </p>
+                                <p id="hero-logo-caption" class="text-xs text-slate-600 line-clamp-2 mt-0.5">
+                                    Bordado computarizado, corte y confección a medida y sublimación de alta definición.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                            <a href="#catalogo"
+                               style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);"
+                               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+                                <span id="hero-cta-primary-text">Explorar Catálogo</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <button type="button"
+                                    id="hero-cta-secondary"
+                                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-300/90 font-semibold text-sm shadow-2xs transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+                                <span id="hero-cta-secondary-text">Cotizar por WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Imagen Principal + Motivo Estatal Animado -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[4/3] group">
+                            <img id="hero-main-image"
+                                 src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/0C4A6E/FFFFFF?text=Taller+Textil'"
+                                 alt="Confección, bordados y sublimación"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+
+                            <!-- Emblema Animado del Estado / Temporada -->
+                            <div class="floating-motif absolute top-4 right-4 w-16 h-16 rounded-2xl bg-white/95 backdrop-blur-md border border-white/90 shadow-lg flex items-center justify-center">
+                                <svg id="seasonal-motif-svg" viewBox="0 0 64 64" class="w-11 h-11"></svg>
+                            </div>
+
+                            <!-- Escena Decorativa Animada Completa del Tema -->
+                            <div id="theme-animated-stage" class="pointer-events-none absolute inset-0 overflow-hidden z-10"></div>
+
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white z-20">
+                                <div>
+                                    <span id="hero-season-pill" class="theme-badge-accent inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1 border">
+                                        Edición Zuliana
+                                    </span>
+                                    <p class="font-display font-bold text-base sm:text-lg leading-snug">Calidad en cada puntada y estampado</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios / Servicios -->
+        <section id="beneficios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div id="beneficios-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Catálogo -->
+        <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary-light);">Catálogo de Productos</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 mt-1 tracking-tight">Prendas, Bordados y Sublimación</h2>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="search"
+                               id="catalog-search"
+                               placeholder="Buscar producto..."
+                               class="pl-10 pr-4 py-2.5 rounded-full border border-slate-300/90 bg-white text-sm text-slate-800 w-full sm:w-64 shadow-2xs focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+                    </div>
+                    <span id="catalogo-contador" class="text-xs font-semibold text-slate-500 self-center px-1"></span>
+                </div>
+            </div>
+
+            <div id="category-filters" class="flex flex-wrap items-center gap-2.5 mb-8"></div>
+
+            <div id="catalogo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <div id="catalogo-vacio" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 bg-white/80">
+                <i class="fa-solid fa-box-open text-3xl text-slate-400 mb-2.5"></i>
+                <p class="font-display font-bold text-slate-800 text-base">No encontramos artículos con ese filtro</p>
+                <p class="text-xs text-slate-500 mt-1">Intenta limpiar la búsqueda o seleccionar otra categoría.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="bg-slate-950 text-slate-300 pt-14 pb-9 mt-auto border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-9 pb-10 border-b border-slate-800/90">
+                <div class="space-y-2.5">
+                    <h3 id="footer-brand-name" class="font-display text-xl font-extrabold text-white tracking-tight">Lucia Gabriela Sublimación y Bordados</h3>
+                    <p id="footer-description" class="text-xs sm:text-sm text-slate-400 leading-relaxed"></p>
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <p class="font-bold text-amber-400 uppercase tracking-widest text-[11px]">Ubicación y Horario</p>
+                    <p id="footer-address" class="text-slate-300"></p>
+                    <p id="footer-schedule" class="text-slate-400"></p>
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <p class="font-bold text-amber-400 uppercase tracking-widest text-[11px]">Contacto Directo</p>
+                    <p class="text-slate-400">WhatsApp: <span id="footer-phone" class="text-white font-semibold"></span></p>
+                    <p class="text-slate-400">Correo: <span id="footer-email" class="text-white font-semibold"></span></p>
+                    <div class="pt-1.5">
+                        <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Escribir ahora</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p id="footer-copyright"></p>
+                <div class="flex items-center gap-4">
+                    <span>Precios referenciales sujetos a cantidad</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Cliente -->
+    <div id="modal-cliente" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                <h3 class="font-display text-lg font-extrabold text-slate-900">Portal de Clientes</h3>
+                <button type="button" onclick="cerrarModalCliente()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="cliente-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Administrador -->
+    <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <h3 class="font-display text-lg font-extrabold text-slate-900">Administración</h3>
+                </div>
+                <button type="button" onclick="cerrarModalAdmin()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="admin-modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY_DATA = "lucia_gabriela_data_v4";
+        const STORAGE_KEY_CLIENTS = "lucia_gabriela_clients_v4";
+        const STORAGE_KEY_SESSION = "lucia_gabriela_session_v4";
+        const STORAGE_KEY_ADMIN_PASS = "lucia_gabriela_admin_pass_v4";
+        const STORAGE_KEY_ORDERS = "lucia_gabriela_orders_v4";
+        const STORAGE_KEY_SECURITY = "lucia_gabriela_security_guard_v1";
+        const DEFAULT_ADMIN_PASS = "admin1234";
+        const ADMIN_MASTER_EMAIL = "sublimacionybordadoslglucia@gmail.com";
+        const SECURITY_MAX_ATTEMPTS = 5;
+        const SECURITY_LOCKOUT_MS = 3 * 60 * 1000; // 3 minutos de bloqueo tras intentos fallidos
+
+        const TEMAS_FESTIVOS = {
+            zulia: {
+                nombre: "Sol del Zulia",
+                estadoTag: "Zulia • Maracaibo",
+                etiqueta: "Edición Zuliana",
+                subtexto: "Lago, sol y tradición textil",
+                icono: "fa-sun",
+                primario: "#0C4A6E",
+                primarioClaro: "#0284C7",
+                acento: "#F59E0B",
+                fondo: "#F4F8FB",
+                cardBg: "rgba(255, 255, 255, 0.94)",
+                cardBorder: "rgba(2, 132, 199, 0.22)",
+                badgeBg: "rgba(245, 158, 11, 0.16)",
+                badgeText: "#92400E",
+                badgeBorder: "rgba(245, 158, 11, 0.42)",
+                patron: "radial-gradient(circle, rgba(2, 132, 199, 0.25) 1.5px, transparent 1.5px), radial-gradient(circle, rgba(245, 158, 11, 0.22) 1.5px, transparent 1.5px)",
+                patronSize: "44px 44px",
+                patronOpacity: "0.38",
+                swatch: "linear-gradient(135deg, #0C4A6E 0%, #0284C7 55%, #F59E0B 100%)",
+                svgMotif: `<g class="spin-slow" style="transform-origin:32px 32px"><circle cx="32" cy="32" r="12" fill="#F59E0B"/><path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/></g><path d="M10 46c8-3 16-3 22 0s14 3 22 0" fill="none" stroke="#0C4A6E" stroke-width="2.5" stroke-linecap="round"/>`
+            },
+            feria_zulia: {
+                nombre: "Feria y Gaita Zuliana",
+                estadoTag: "Zulia • La Chinita",
+                etiqueta: "Feria & Gaita",
+                subtexto: "Ritmo, alegría y orgullo regional",
+                icono: "fa-music",
+                primario: "#1E3A8A",
+                primarioClaro: "#2563EB",
+                acento: "#EAB308",
+                fondo: "#F3F6FD",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(37, 99, 235, 0.24)",
+                badgeBg: "rgba(30, 58, 138, 0.12)",
+                badgeText: "#1E3A8A",
+                badgeBorder: "rgba(234, 179, 8, 0.55)",
+                patron: "linear-gradient(45deg, rgba(37, 99, 235, 0.11) 25%, transparent 25%), linear-gradient(-45deg, rgba(234, 179, 8, 0.13) 25%, transparent 25%)",
+                patronSize: "40px 40px",
+                patronOpacity: "0.42",
+                swatch: "linear-gradient(135deg, #1E3A8A 0%, #EAB308 100%)",
+                svgMotif: `<path d="M23 45V18l24-5v27" fill="none" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="45" r="6.5" fill="#EAB308"/><circle cx="42" cy="40" r="6.5" fill="#2563EB"/><path d="M12 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#EAB308"/>`
+            },
+            clasico: {
+                nombre: "Atelier Clásico",
+                estadoTag: "Edición Taller",
+                etiqueta: "Estilo Clásico",
+                subtexto: "Elegancia limpia para todo el año",
+                icono: "fa-scissors",
+                primario: "#0F172A",
+                primarioClaro: "#334155",
+                acento: "#0EA5E9",
+                fondo: "#F6F4EF",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(15, 23, 42, 0.14)",
+                badgeBg: "rgba(15, 23, 42, 0.08)",
+                badgeText: "#0F172A",
+                badgeBorder: "rgba(15, 23, 42, 0.2)",
+                patron: "radial-gradient(rgba(15, 23, 42, 0.15) 1.2px, transparent 1.2px)",
+                patronSize: "30px 30px",
+                patronOpacity: "0.32",
+                swatch: "linear-gradient(135deg, #0F172A 0%, #475569 100%)",
+                svgMotif: `<circle cx="21" cy="43" r="6.5" fill="none" stroke="#0F172A" stroke-width="3"/><circle cx="21" cy="21" r="6.5" fill="none" stroke="#0F172A" stroke-width="3"/><path d="M27 24l24 17M27 40l24-17" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>`
+            },
+            navidad: {
+                nombre: "Navidad Dorada",
+                estadoTag: "Temporada Decembrina",
+                etiqueta: "Especial Navidad",
+                subtexto: "Regalos, franelas y detalles festivos",
+                icono: "fa-snowflake",
+                primario: "#991B1B",
+                primarioClaro: "#15803D",
+                acento: "#D97706",
+                fondo: "#FCF9F2",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(185, 28, 28, 0.2)",
+                badgeBg: "rgba(153, 27, 27, 0.1)",
+                badgeText: "#991B1B",
+                badgeBorder: "rgba(217, 119, 6, 0.45)",
+                patron: "radial-gradient(rgba(21, 128, 61, 0.22) 1.5px, transparent 1.5px), radial-gradient(rgba(185, 28, 28, 0.16) 1.5px, transparent 1.5px)",
+                patronSize: "38px 38px",
+                patronOpacity: "0.38",
+                swatch: "linear-gradient(135deg, #991B1B 0%, #15803D 55%, #D97706 100%)",
+                svgMotif: `<polygon points="32,12 15,39 49,39" fill="#15803D"/><rect x="27" y="39" width="10" height="9" rx="1.5" fill="#991B1B"/><path d="M32 5l1.8 3.6L38 9.2l-3 2.9.7 4.1-3.7-2-3.7 2 .7-4.1-3-2.9 4.2-.6z" fill="#F59E0B"/>`
+            },
+            carnaval: {
+                nombre: "Carnaval Festivo",
+                estadoTag: "Temporada de Carnaval",
+                etiqueta: "Edición Carnaval",
+                subtexto: "Comparsas, disfraces y color total",
+                icono: "fa-masks-theater",
+                primario: "#6D28D9",
+                primarioClaro: "#EC4899",
+                acento: "#FACC15",
+                fondo: "#FDF5FF",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(109, 40, 217, 0.22)",
+                badgeBg: "rgba(236, 72, 153, 0.14)",
+                badgeText: "#9D174D",
+                badgeBorder: "rgba(109, 40, 217, 0.35)",
+                patron: "radial-gradient(rgba(236, 72, 153, 0.24) 1.5px, transparent 1.5px), radial-gradient(rgba(109, 40, 217, 0.18) 1.5px, transparent 1.5px)",
+                patronSize: "34px 34px",
+                patronOpacity: "0.38",
+                swatch: "linear-gradient(135deg, #6D28D9 0%, #EC4899 55%, #FACC15 100%)",
+                svgMotif: `<path d="M12 24c6.5-4.5 13-4.5 20 0 7-4.5 13.5-4.5 20 0v12c-6.5 4.5-13 4.5-20 0-7 4.5-13.5 4.5-20 0z" fill="#EC4899"/><circle cx="23" cy="30" r="3.2" fill="#FFF"/><circle cx="41" cy="30" r="3.2" fill="#FFF"/><path d="M32 10v8" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>`
+            },
+            amor_amistad: {
+                nombre: "Amor y Amistad",
+                estadoTag: "Edición Especial",
+                etiqueta: "Amor & Amistad",
+                subtexto: "Detalles personalizados con cariño",
+                icono: "fa-heart",
+                primario: "#BE123C",
+                primarioClaro: "#F43F5E",
+                acento: "#FB7185",
+                fondo: "#FFF3F5",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(225, 29, 72, 0.2)",
+                badgeBg: "rgba(225, 29, 72, 0.12)",
+                badgeText: "#9F1239",
+                badgeBorder: "rgba(244, 63, 94, 0.35)",
+                patron: "radial-gradient(rgba(244, 63, 94, 0.22) 1.5px, transparent 1.5px)",
+                patronSize: "32px 32px",
+                patronOpacity: "0.35",
+                swatch: "linear-gradient(135deg, #BE123C 0%, #FB7185 100%)",
+                svgMotif: `<path class="floating-motif" d="M32 51s-19-11.5-19-25a10.5 10.5 0 0 1 19-6.2A10.5 10.5 0 0 1 51 26c0 13.5-19 25-19 25z" fill="#E11D48"/>`
+            },
+            escolar: {
+                nombre: "Temporada Escolar",
+                estadoTag: "Uniformes y Bordados",
+                etiqueta: "Vuelta a Clases",
+                subtexto: "Uniformes escolares y lotes completos",
+                icono: "fa-graduation-cap",
+                primario: "#1D4ED8",
+                primarioClaro: "#0EA5E9",
+                acento: "#F59E0B",
+                fondo: "#F6F8FC",
+                cardBg: "rgba(255, 255, 255, 0.95)",
+                cardBorder: "rgba(29, 78, 216, 0.2)",
+                badgeBg: "rgba(29, 78, 216, 0.12)",
+                badgeText: "#1E40AF",
+                badgeBorder: "rgba(29, 78, 216, 0.3)",
+                patron: "radial-gradient(rgba(29, 78, 216, 0.18) 1.5px, transparent 1.5px)",
+                patronSize: "32px 32px",
+                patronOpacity: "0.32",
+                swatch: "linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 60%, #F59E0B 100%)",
+                svgMotif: `<polygon points="32,15 9,27 32,39 55,27" fill="#1D4ED8"/><path d="M18 32v11c0 4.5 6.3 7.5 14 7.5s14-3 14-7.5V32" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>`
+            }
+        };
+
+        const DATOS_DEFAULT = {
+            negocio: {
+                nombre: "Lucia Gabriela Sublimación y Bordados",
+                eslogan: "Confección • Bordados • Sublimación",
+                whatsapp: "584140000000",
+                correo: "sublimacionybordadoslglucia@gmail.com",
+                correoRecuperacionAdmin: "sublimacionybordadoslglucia@gmail.com",
+                direccion: "Entrando por la calle principal (Av. Bolívar) hacia el sector de la Iglesia Católica Santa Mónica, de frente al seguro (IVSS), a unas dos casas hacia la iglesia Santa Mónica, La Concepción, estado Zulia.",
+                horario: "Lun a Vie 8:00 AM - 5:30 PM • Sáb 9:00 AM - 2:00 PM",
+                copyright: "© 2026 Lucia Gabriela Sublimación y Bordados. Todos los derechos reservados.",
+                monedaSecundariaActiva: true,
+                tasaCambio: 45,
+                etiquetaMonedaSecundaria: "Bs.",
+                emailjsPublicKey: "",
+                emailjsServiceId: "",
+                emailjsTemplateId: ""
+            },
+            logo: {
+                imagen: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=240&q=80",
+                tituloPortada: "Lucia Gabriela Sublimación y Bordados",
+                subtituloPortada: "Bordado computarizado, corte y confección a medida y sublimación de alta definición."
+            },
+            temaActivo: "zulia",
+            usarColoresPersonalizados: false,
+            colores: {
+                primario: "#0C4A6E",
+                primarioClaro: "#0284C7",
+                acento: "#F59E0B",
+                fondo: "#F4F8FB"
+            },
+            hero: {
+                badge: "Producción Propia • Pedidos al Mayor y Detal",
+                titulo: "Prendas con alma, bordados precisos y sublimación vibrante.",
+                subtitulo: "Fabricamos uniformes escolares y empresariales, bordamos logotipos de alta densidad y sublimamos artículos personalizados con acabados duraderos.",
+                imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80",
+                ctaPrimario: "Explorar Catálogo",
+                ctaSecundario: "Cotizar por WhatsApp"
+            },
+            beneficios: [
+                {
+                    id: "ben-1",
+                    icono: "fa-scissors",
+                    titulo: "Confección a Medida",
+                    descripcion: "Cortes precisos, costuras reforzadas y telas seleccionadas para uniformes escolares, clínicos y corporativos."
+                },
+                {
+                    id: "ben-2",
+                    icono: "fa-wand-magic-sparkles",
+                    titulo: "Bordados de Alta Densidad",
+                    descripcion: "Digitalización limpia de escudos, nombres y logos sobre chemises, gorras, bragas y chaquetas."
+                },
+                {
+                    id: "ben-3",
+                    icono: "fa-palette",
+                    titulo: "Sublimación Full Color",
+                    descripcion: "Colores vivos y resistentes al lavado en franelas deportivas, tazas, termos, mousepads y piezas promocionales."
+                }
+            ],
+            categorias: [
+                { id: "confeccion", nombre: "Confección y Uniformes" },
+                { id: "bordados", nombre: "Bordados" },
+                { id: "sublimacion", nombre: "Sublimación" }
+            ],
+            productos: [
+                {
+                    id: "prod-1",
+                    nombre: "Franela Deportiva Sublimada",
+                    categoria: "sublimacion",
+                    precioUSD: 12,
+                    unidad: "unidad",
+                    badge: "Más vendida",
+                    descripcion: "Tela microfibra dry-fit ligera y fresca, estampado full color permanente sin relieve.",
+                    imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "prod-2",
+                    nombre: "Chemise Piqué Bordada",
+                    categoria: "bordados",
+                    precioUSD: 16,
+                    unidad: "unidad",
+                    badge: "Corporativa",
+                    descripcion: "Algodón piqué de excelente caída con bordado de logotipo en pecho o manga hasta 8.000 puntadas.",
+                    imagen: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "prod-3",
+                    nombre: "Uniforme Escolar Completo",
+                    categoria: "confeccion",
+                    precioUSD: 28,
+                    unidad: "conjunto",
+                    badge: "A medida",
+                    descripcion: "Confección resistente para uso diario escolar con refuerzos en costuras y opción de bordado.",
+                    imagen: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "prod-4",
+                    nombre: "Gorra Bordada con Logo",
+                    categoria: "bordados",
+                    precioUSD: 10,
+                    unidad: "unidad",
+                    badge: "Ideal para marcas",
+                    descripcion: "Estructura firme con ajuste trasero y bordado frontal nítido de alto contraste.",
+                    imagen: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "prod-5",
+                    nombre: "Taza y Termo Sublimados",
+                    categoria: "sublimacion",
+                    precioUSD: 8,
+                    unidad: "unidad",
+                    badge: "Regalo / Promo",
+                    descripcion: "Acabado brillante con diseño fotográfico, frase o marca personalizada.",
+                    imagen: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "prod-6",
+                    nombre: "Chaqueta / Bragas de Trabajo",
+                    categoria: "confeccion",
+                    precioUSD: 34,
+                    unidad: "pieza",
+                    badge: "Alta resistencia",
+                    descripcion: "Confección industrial o de servicio con bolsillos funcionales y bordado institucional.",
+                    imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+                }
+            ]
+        };
+
+        let appData = cargarDatosIniciales();
+        let clientsData = cargarClientesIniciales();
+        let ordersData = cargarPedidosIniciales();
+        let activeSessionEmail = cargarSesionInicial();
+        let selectedCategory = "todas";
+        let searchQuery = "";
+        let adminUnlocked = false;
+        let adminActiveTab = "general";
+        let adminOrdersSubTab = "activos";
+        let editingProductId = null;
+        let codigoRecuperacionActivo = null;
+        let codigoRecuperacionClienteActivo = null;
+        let clienteRecuperandoEmail = null;
+
+        function clonarSeguro(obj) {
+            try {
+                if (typeof structuredClone === "function") {
+                    return structuredClone(obj);
+                }
+            } catch (err) {
+                // Fallback a JSON si structuredClone falla
+            }
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function limpiarTelefonoWhatsApp(raw) {
+            return String(raw || "").replace(/\D/g, "").slice(0, 15);
+        }
+
+        function esCorreoValido(email) {
+            const limpio = String(email || "").trim().toLowerCase();
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpio);
+        }
+
+        function leerEstadoSeguridad() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SECURITY);
+                if (!raw) return { failedAttempts: 0, lockedUntil: 0 };
+                const parsed = JSON.parse(raw);
+                return {
+                    failedAttempts: Number(parsed.failedAttempts) || 0,
+                    lockedUntil: Number(parsed.lockedUntil) || 0
+                };
+            } catch (err) {
+                return { failedAttempts: 0, lockedUntil: 0 };
+            }
+        }
+
+        function guardarEstadoSeguridad(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY_SECURITY, JSON.stringify(state));
+            } catch (err) {
+                // Ignorar si el almacenamiento está restringido
+            }
+        }
+
+        function obtenerSegundosBloqueoRestantes() {
+            const state = leerEstadoSeguridad();
+            const ahora = Date.now();
+            if (state.lockedUntil > ahora) {
+                return Math.ceil((state.lockedUntil - ahora) / 1000);
+            }
+            if (state.lockedUntil > 0 && state.lockedUntil <= ahora) {
+                guardarEstadoSeguridad({ failedAttempts: 0, lockedUntil: 0 });
+            }
+            return 0;
+        }
+
+        function registrarIntentoFallidoAcceso() {
+            const state = leerEstadoSeguridad();
+            const intentos = (Number(state.failedAttempts) || 0) + 1;
+            if (intentos >= SECURITY_MAX_ATTEMPTS) {
+                const lockedUntil = Date.now() + SECURITY_LOCKOUT_MS;
+                guardarEstadoSeguridad({ failedAttempts: intentos, lockedUntil });
+                return { bloqueado: true, segundos: Math.ceil(SECURITY_LOCKOUT_MS / 1000) };
+            }
+            guardarEstadoSeguridad({ failedAttempts: intentos, lockedUntil: 0 });
+            return { bloqueado: false, restantes: SECURITY_MAX_ATTEMPTS - intentos };
+        }
+
+        function limpiarIntentosFallidosAcceso() {
+            guardarEstadoSeguridad({ failedAttempts: 0, lockedUntil: 0 });
+        }
+
+        function cargarDatosIniciales() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DATA);
+                if (!raw) return clonarSeguro(DATOS_DEFAULT);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...clonarSeguro(DATOS_DEFAULT),
+                    ...parsed,
+                    negocio: { ...clonarSeguro(DATOS_DEFAULT.negocio), ...(parsed.negocio || {}) },
+                    logo: { ...clonarSeguro(DATOS_DEFAULT.logo), ...(parsed.logo || {}) },
+                    colores: { ...clonarSeguro(DATOS_DEFAULT.colores), ...(parsed.colores || {}) },
+                    hero: { ...clonarSeguro(DATOS_DEFAULT.hero), ...(parsed.hero || {}) },
+                    beneficios: Array.isArray(parsed.beneficios) && parsed.beneficios.length ? parsed.beneficios : clonarSeguro(DATOS_DEFAULT.beneficios),
+                    categorias: Array.isArray(parsed.categorias) && parsed.categorias.length ? parsed.categorias : clonarSeguro(DATOS_DEFAULT.categorias),
+                    productos: Array.isArray(parsed.productos) ? parsed.productos : clonarSeguro(DATOS_DEFAULT.productos)
+                };
+            } catch (err) {
+                return clonarSeguro(DATOS_DEFAULT);
+            }
+        }
+
+        function guardarDatos() {
+            try {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData));
+            } catch (err) {
+                mostrarToast("Almacenamiento lleno. Usa 'Optimizar y Limpiar Caché' en el panel.", "error");
+            }
+        }
+
+        function cargarClientesIniciales() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_CLIENTS);
+                const list = raw ? JSON.parse(raw) : [];
+                return Array.isArray(list) ? list : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function guardarClientes() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(clientsData));
+            } catch (err) {
+                mostrarToast("Error al guardar datos de clientes.", "error");
+            }
+        }
+
+        function cargarPedidosIniciales() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
+                const list = raw ? JSON.parse(raw) : [];
+                return Array.isArray(list) ? list : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function guardarPedidos() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(ordersData));
+            } catch (err) {
+                mostrarToast("Error al guardar pedidos.", "error");
+            }
+        }
+
+        function cargarSesionInicial() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_SESSION) || null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function guardarSesion(email) {
+            try {
+                activeSessionEmail = email;
+                if (email) {
+                    localStorage.setItem(STORAGE_KEY_SESSION, email);
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_SESSION);
+                }
+            } catch (err) {
+                // Ignorar error de almacenamiento
+            }
+        }
+
+        function obtenerClaveAdmin() {
+            try {
+                return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) || DEFAULT_ADMIN_PASS;
+            } catch (err) {
+                return DEFAULT_ADMIN_PASS;
+            }
+        }
+
+        function guardarClaveAdmin(nuevaClave) {
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_PASS, nuevaClave);
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function obtenerClienteActual() {
+            if (!activeSessionEmail) return null;
+            return clientsData.find((c) => c.email.toLowerCase() === activeSessionEmail.toLowerCase()) || null;
+        }
+
+        function mostrarToast(mensaje, tipo = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            const estilos = {
+                success: "bg-emerald-900 text-emerald-50 border-emerald-700",
+                error: "bg-rose-900 text-rose-50 border-rose-700",
+                info: "bg-slate-900 text-white border-slate-700"
+            };
+            toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 ${estilos[tipo] || estilos.info}`;
+            toast.innerHTML = `<i class="fa-solid ${tipo === "success" ? "fa-circle-check text-emerald-400" : tipo === "error" ? "fa-circle-exclamation text-rose-400" : "fa-circle-info text-amber-400"}"></i><span>${escaparHTML(mensaje)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.3s ease";
+                setTimeout(() => toast.remove(), 320);
+            }, 3400);
+        }
+
+        function escaparHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatearPrecio(precioUSD) {
+            const num = Number(precioUSD) || 0;
+            const usdTexto = `$${num.toFixed(2)}`;
+            if (appData.negocio.monedaSecundariaActiva && Number(appData.negocio.tasaCambio) > 0) {
+                const bs = (num * Number(appData.negocio.tasaCambio)).toFixed(2);
+                const etiqueta = escaparHTML(appData.negocio.etiquetaMonedaSecundaria || "Bs.");
+                return `${usdTexto} <span class="text-xs font-semibold text-slate-500 ml-1">(${etiqueta} ${bs})</span>`;
+            }
+            return usdTexto;
+        }
+
+        function formatearPrecioPlano(precioUSD) {
+            const num = Number(precioUSD) || 0;
+            const usdTexto = `$${num.toFixed(2)}`;
+            if (appData.negocio.monedaSecundariaActiva && Number(appData.negocio.tasaCambio) > 0) {
+                const bs = (num * Number(appData.negocio.tasaCambio)).toFixed(2);
+                const etiqueta = appData.negocio.etiquetaMonedaSecundaria || "Bs.";
+                return `${usdTexto} (${etiqueta} ${bs})`;
+            }
+            return usdTexto;
+        }
+
+        function aplicarEstilosGlobales() {
+            try {
+                const root = document.documentElement;
+                const temaObj = TEMAS_FESTIVOS[appData.temaActivo] || TEMAS_FESTIVOS.zulia;
+                const usarCustom = Boolean(appData.usarColoresPersonalizados);
+
+                const primario = usarCustom ? appData.colores.primario : temaObj.primario;
+                const primarioClaro = usarCustom ? appData.colores.primarioClaro : temaObj.primarioClaro;
+                const acento = usarCustom ? appData.colores.acento : temaObj.acento;
+                const fondo = usarCustom ? appData.colores.fondo : temaObj.fondo;
+
+                root.style.setProperty("--color-primary", primario);
+                root.style.setProperty("--color-primary-light", primarioClaro);
+                root.style.setProperty("--color-accent", acento);
+                root.style.setProperty("--color-bg", fondo);
+
+                root.style.setProperty("--theme-card-bg", temaObj.cardBg || "rgba(255,255,255,0.94)");
+                root.style.setProperty("--theme-card-border", temaObj.cardBorder || "rgba(15,23,42,0.12)");
+                root.style.setProperty("--theme-badge-bg", temaObj.badgeBg || "rgba(245,158,11,0.15)");
+                root.style.setProperty("--theme-badge-text", temaObj.badgeText || "#92400E");
+                root.style.setProperty("--theme-badge-border", temaObj.badgeBorder || "rgba(245,158,11,0.35)");
+                root.style.setProperty("--theme-pattern", temaObj.patron || "none");
+                root.style.setProperty("--theme-pattern-size", temaObj.patronSize || "36px 36px");
+                root.style.setProperty("--theme-pattern-opacity", temaObj.patronOpacity || "0.35");
+
+                const iconEl = document.getElementById("seasonal-icon");
+                const labelEl = document.getElementById("seasonal-theme-label");
+                const subtextEl = document.getElementById("seasonal-subtext");
+                const pillEl = document.getElementById("hero-season-pill");
+                const stateLabelEl = document.getElementById("hero-state-label");
+                const motifSvg = document.getElementById("seasonal-motif-svg");
+                const stageEl = document.getElementById("theme-animated-stage");
+
+                if (iconEl) iconEl.className = `fa-solid ${temaObj.icono || "fa-sun"}`;
+                if (labelEl) labelEl.textContent = temaObj.nombre;
+                if (subtextEl) subtextEl.textContent = temaObj.subtexto ? `• ${temaObj.subtexto}` : "";
+                if (pillEl) pillEl.textContent = temaObj.etiqueta || temaObj.nombre;
+                if (stateLabelEl) stateLabelEl.textContent = temaObj.estadoTag || temaObj.nombre;
+                if (motifSvg) motifSvg.innerHTML = temaObj.svgMotif || "";
+                if (stageEl) stageEl.innerHTML = construirEscenaAnimadaTema(appData.temaActivo);
+            } catch (err) {
+                // Evitar romper el renderizado si falta algún nodo
+            }
+        }
+
+        function construirEscenaAnimadaTema(temaKey) {
+            if (temaKey === "navidad") {
+                const copos = [
+                    { left: "8%", dur: "6.5s", delay: "0s", size: "14px" },
+                    { left: "22%", dur: "8.2s", delay: "1.4s", size: "18px" },
+                    { left: "38%", dur: "7.1s", delay: "2.6s", size: "12px" },
+                    { left: "55%", dur: "8.8s", delay: "0.8s", size: "16px" },
+                    { left: "70%", dur: "6.9s", delay: "3.1s", size: "14px" },
+                    { left: "84%", dur: "7.8s", delay: "1.9s", size: "17px" }
+                ]
+                    .map(
+                        (c) => `<span class="snow-particle absolute top-0 text-white drop-shadow" style="left:${c.left};--fall-dur:${c.dur};--fall-delay:${c.delay};font-size:${c.size};"><i class="fa-regular fa-snowflake"></i></span>`
+                    )
+                    .join("");
+
+                return `
+                    ${copos}
+                    <div class="ornament-swing absolute top-0 left-5 flex flex-col items-center">
+                        <span class="w-0.5 h-8 bg-amber-300/90"></span>
+                        <span class="w-8 h-8 rounded-full bg-rose-600 border-2 border-amber-300 shadow-lg flex items-center justify-center text-[10px] font-bold text-amber-200">★</span>
+                    </div>
+                    <div class="ornament-swing absolute top-0 left-16 flex flex-col items-center" style="animation-delay:0.9s;">
+                        <span class="w-0.5 h-11 bg-amber-300/90"></span>
+                        <span class="w-7 h-7 rounded-full bg-emerald-600 border-2 border-amber-200 shadow-lg flex items-center justify-center text-[10px] font-bold text-white">❄</span>
+                    </div>
+                    <svg viewBox="0 0 360 90" class="w-full h-20 absolute bottom-12 left-0 right-0 opacity-95">
+                        <rect x="18" y="42" width="54" height="38" rx="4" fill="#FFFBEB" stroke="#991B1B" stroke-width="2"/>
+                        <polygon points="12,44 45,16 78,44" fill="#B91C1C"/>
+                        <rect x="30" y="54" width="10" height="10" rx="1.5" fill="#FBBF24" class="window-twinkle"/>
+                        <rect x="48" y="54" width="10" height="10" rx="1.5" fill="#FBBF24" class="window-twinkle" style="animation-delay:0.8s"/>
+                        <rect x="86" y="48" width="46" height="32" rx="4" fill="#FEF2F2" stroke="#15803D" stroke-width="2"/>
+                        <polygon points="81,50 109,26 137,50" fill="#15803D"/>
+                        <rect x="102" y="57" width="12" height="10" rx="1.5" fill="#FCD34D" class="window-twinkle" style="animation-delay:1.3s"/>
+                        <path d="M0 78 Q90 70 180 78 T360 78 L360 90 L0 90 Z" fill="#FFFFFF" opacity="0.85"/>
+                    </svg>
+                `;
+            }
+
+            if (temaKey === "zulia" || temaKey === "feria_zulia") {
+                return `
+                    <svg viewBox="0 0 360 110" class="w-full h-24 absolute bottom-12 left-0 right-0 opacity-90">
+                        <path d="M25 76 L55 34 L85 76 M115 76 L145 34 L175 76 M205 76 L235 34 L265 76" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.75"/>
+                        <line x1="0" y1="50" x2="360" y2="50" stroke="#FBBF24" stroke-width="2.5" opacity="0.7"/>
+                        <path d="M0 84 Q60 74 120 84 T240 84 T360 84 L360 110 L0 110 Z" fill="#0284C7" opacity="0.55"/>
+                    </svg>
+                `;
+            }
+
+            if (temaKey === "carnaval") {
+                return `
+                    <div class="ornament-swing absolute top-0 left-6 flex flex-col items-center">
+                        <span class="w-0.5 h-8 bg-yellow-300"></span>
+                        <span class="px-2.5 py-1 rounded-full bg-fuchsia-600 text-yellow-200 text-[10px] font-extrabold shadow">🎭 Comparsa</span>
+                    </div>
+                    <div class="ornament-swing absolute top-0 left-28 flex flex-col items-center" style="animation-delay:0.7s;">
+                        <span class="w-0.5 h-10 bg-pink-300"></span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">✨ Color</span>
+                    </div>
+                `;
+            }
+
+            if (temaKey === "amor_amistad") {
+                return `
+                    <span class="floating-motif absolute top-5 left-6 text-rose-400/90 text-lg"><i class="fa-solid fa-heart"></i></span>
+                    <span class="floating-motif absolute top-14 left-16 text-pink-400/90 text-sm" style="animation-delay:1.1s;"><i class="fa-solid fa-heart"></i></span>
+                    <span class="floating-motif absolute bottom-16 left-8 text-rose-500/80 text-base" style="animation-delay:2s;"><i class="fa-solid fa-heart"></i></span>
+                `;
+            }
+
+            if (temaKey === "escolar") {
+                return `
+                    <span class="floating-motif absolute top-5 left-6 px-2.5 py-1 rounded-xl bg-blue-600/90 text-amber-200 text-[10px] font-bold shadow"><i class="fa-solid fa-graduation-cap mr-1"></i>Escolar</span>
+                    <span class="floating-motif absolute bottom-16 left-8 px-2.5 py-1 rounded-xl bg-amber-400/95 text-slate-950 text-[10px] font-bold shadow" style="animation-delay:1.3s;"><i class="fa-solid fa-pencil mr-1"></i>Uniformes</span>
+                `;
+            }
+
+            return `
+                <span class="floating-motif absolute top-5 left-6 px-2.5 py-1 rounded-xl bg-slate-900/80 text-white text-[10px] font-semibold shadow"><i class="fa-solid fa-scissors mr-1 text-sky-400"></i>Atelier</span>
+            `;
+        }
+
+        function obtenerNombreCategoria(catId) {
+            const cat = appData.categorias.find((c) => c.id === catId);
+            return cat ? cat.nombre : catId || "General";
+        }
+
+        function renderizarMarcaYPortada() {
+            const titleTag = document.getElementById("page-title");
+            if (titleTag) titleTag.textContent = `${appData.negocio.nombre} — ${appData.negocio.eslogan}`;
+
+            const navLogo = document.getElementById("nav-logo-img");
+            const heroLogo = document.getElementById("hero-logo-img");
+            const logoUrl = appData.logo?.imagen || appData.hero?.imagen || "https://placehold.co/120x120/0C4A6E/FFFFFF?text=LOGO";
+            if (navLogo) navLogo.src = logoUrl;
+            if (heroLogo) heroLogo.src = logoUrl;
+
+            const navBrand = document.getElementById("nav-brand-name");
+            const navTagline = document.getElementById("nav-brand-tagline");
+            const heroLogoTitle = document.getElementById("hero-logo-title");
+            const heroLogoCaption = document.getElementById("hero-logo-caption");
+            if (navBrand) navBrand.textContent = appData.negocio.nombre;
+            if (navTagline) navTagline.textContent = appData.negocio.eslogan;
+            if (heroLogoTitle) heroLogoTitle.textContent = appData.logo?.tituloPortada || appData.negocio.nombre;
+            if (heroLogoCaption) heroLogoCaption.textContent = appData.logo?.subtituloPortada || appData.hero.subtitulo;
+
+            const heroBadge = document.getElementById("hero-badge");
+            const heroTitle = document.getElementById("hero-title");
+            const heroSubtitle = document.getElementById("hero-subtitle");
+            const heroMainImage = document.getElementById("hero-main-image");
+            const ctaPrimaryText = document.getElementById("hero-cta-primary-text");
+            const ctaSecondary = document.getElementById("hero-cta-secondary");
+            const ctaSecondaryText = document.getElementById("hero-cta-secondary-text");
+
+            const temaObj = TEMAS_FESTIVOS[appData.temaActivo] || TEMAS_FESTIVOS.zulia;
+            const usarCustom = Boolean(appData.usarColoresPersonalizados);
+            const primario = usarCustom ? appData.colores.primario : temaObj.primario;
+            const acento = usarCustom ? appData.colores.acento : temaObj.acento;
+
+            if (heroBadge) {
+                heroBadge.innerHTML = `<i class="fa-solid fa-sparkles text-amber-500"></i><span>${escaparHTML(appData.hero.badge)}</span>`;
+            }
+            if (heroTitle) {
+                heroTitle.innerHTML = `${escaparHTML(appData.hero.titulo)} <span class="font-serif italic font-bold text-transparent bg-clip-text" style="background-image: linear-gradient(135deg, ${primario}, ${acento});">${escaparHTML(temaObj.nombre)}</span>`;
+            }
+            if (heroSubtitle) heroSubtitle.textContent = appData.hero.subtitulo;
+            if (heroMainImage && appData.hero.imagen) heroMainImage.src = appData.hero.imagen;
+            if (ctaPrimaryText) ctaPrimaryText.textContent = appData.hero.ctaPrimario || "Explorar Catálogo";
+            if (ctaSecondaryText) ctaSecondaryText.textContent = appData.hero.ctaSecundario || "Cotizar por WhatsApp";
+            if (ctaSecondary) ctaSecondary.onclick = () => abrirWhatsAppCotizacion(null);
+        }
+
+        function renderizarBeneficios() {
+            const grid = document.getElementById("beneficios-grid");
+            if (!grid) return;
+
+            grid.innerHTML = appData.beneficios
+                .map(
+                    (b) => `
+                <article class="theme-scene-card rounded-3xl p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));">
+                        <i class="fa-solid ${escaparHTML(b.icono || "fa-star")} text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">${escaparHTML(b.titulo)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escaparHTML(b.descripcion)}</p>
+                </article>
+            `
+                )
+                .join("");
+        }
+
+        function renderizarFiltrosCategoria() {
+            const container = document.getElementById("category-filters");
+            if (!container) return;
+
+            const opciones = [{ id: "todas", nombre: "Todos" }, ...appData.categorias];
+            container.innerHTML = opciones
+                .map((cat) => {
+                    const active = selectedCategory === cat.id;
+                    return `
+                    <button type="button"
+                            onclick="seleccionarCategoria('${escaparHTML(cat.id)}')"
+                            style="${active ? "background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; border-color: transparent;" : ""}"
+                            class="${active ? "shadow-sm" : "bg-white hover:bg-slate-50 text-slate-700 border-slate-300/80"} px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        ${escaparHTML(cat.nombre)}
+                    </button>
+                `;
+                })
+                .join("");
+        }
+
+        function seleccionarCategoria(catId) {
+            selectedCategory = catId;
+            renderizarFiltrosCategoria();
+            renderizarCatalogo();
+        }
+
+        function renderizarCatalogo() {
+            const grid = document.getElementById("catalogo-grid");
+            const emptyState = document.getElementById("catalogo-vacio");
+            const counter = document.getElementById("catalogo-contador");
+            if (!grid) return;
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtrados = appData.productos.filter((p) => {
+                const matchCat = selectedCategory === "todas" || p.categoria === selectedCategory;
+                const matchSearch =
+                    !q ||
+                    String(p.nombre || "").toLowerCase().includes(q) ||
+                    String(p.descripcion || "").toLowerCase().includes(q) ||
+                    String(obtenerNombreCategoria(p.categoria) || "").toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (counter) {
+                counter.textContent = `${filtrados.length} ${filtrados.length === 1 ? "artículo" : "artículos"}`;
+            }
+
+            if (!filtrados.length) {
+                grid.innerHTML = "";
+                if (emptyState) emptyState.classList.remove("hidden");
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtrados
+                .map(
+                    (p) => `
+                <article class="product-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                            <img src="${escaparHTML(p.imagen || "https://placehold.co/600x450/0C4A6E/FFFFFF?text=Producto")}"
+                                 onerror="this.src='https://placehold.co/600x450/0C4A6E/FFFFFF?text=Producto'"
+                                 alt="${escaparHTML(p.nombre)}"
+                                 class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            ${p.badge ? `<span class="theme-badge-accent absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold border shadow-2xs">${escaparHTML(p.badge)}</span>` : ""}
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${escaparHTML(obtenerNombreCategoria(p.categoria))}</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 leading-snug">${escaparHTML(p.nombre)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escaparHTML(p.descripcion || "")}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
+                        <div>
+                            <p class="font-display font-extrabold text-lg text-slate-950">${formatearPrecio(p.precioUSD)}</p>
+                            <p class="text-[11px] text-slate-400">por ${escaparHTML(p.unidad || "unidad")}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button"
+                                    onclick="abrirPedidoDirectoCliente('${escaparHTML(p.id)}')"
+                                    style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-white text-xs font-bold shadow-xs hover:opacity-95 transition cursor-pointer">
+                                <i class="fa-solid fa-bag-shopping text-xs"></i>
+                                <span>Pedir</span>
+                            </button>
+                            <button type="button"
+                                    onclick="abrirWhatsAppCotizacion('${escaparHTML(p.id)}')"
+                                    style="background: linear-gradient(135deg, #059669 0%, #10B981 100%);"
+                                    title="Cotizar por WhatsApp"
+                                    class="inline-flex items-center justify-center w-9 h-9 rounded-full text-white text-sm shadow-xs hover:opacity-95 transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `
+                )
+                .join("");
+        }
+
+        function abrirPedidoDirectoCliente(productId) {
+            const cliente = obtenerClienteActual();
+            if (!cliente) {
+                mostrarToast("Inicia sesión o regístrate como cliente para hacer un pedido directo.", "info");
+                abrirModalCliente();
+                return;
+            }
+            abrirModalCliente();
+            setTimeout(() => {
+                const selectProd = document.getElementById("pedido-producto-select");
+                if (selectProd && productId) {
+                    selectProd.value = productId;
+                    actualizarResumenPedidoCliente();
+                }
+            }, 40);
+        }
+
+        function renderizarPieDePagina() {
+            const brandEl = document.getElementById("footer-brand-name");
+            const descEl = document.getElementById("footer-description");
+            const addrEl = document.getElementById("footer-address");
+            const schedEl = document.getElementById("footer-schedule");
+            const phoneEl = document.getElementById("footer-phone");
+            const emailEl = document.getElementById("footer-email");
+            const waLinkEl = document.getElementById("footer-whatsapp-link");
+            const copyEl = document.getElementById("footer-copyright");
+
+            const numeroLimpio = limpiarTelefonoWhatsApp(appData.negocio.whatsapp);
+
+            if (brandEl) brandEl.textContent = appData.negocio.nombre;
+            if (descEl) descEl.textContent = appData.negocio.eslogan;
+            if (addrEl) addrEl.textContent = appData.negocio.direccion;
+            if (schedEl) schedEl.textContent = appData.negocio.horario;
+            if (phoneEl) phoneEl.textContent = numeroLimpio ? `+${numeroLimpio}` : "No configurado";
+            if (emailEl) emailEl.textContent = appData.negocio.correo;
+            if (copyEl) copyEl.textContent = appData.negocio.copyright;
+
+            if (waLinkEl) {
+                const msg = encodeURIComponent(`Hola ${appData.negocio.nombre}, deseo información sobre sus servicios y catálogo.`);
+                waLinkEl.href = numeroLimpio ? `https://wa.me/${numeroLimpio}?text=${msg}` : "#contacto";
+            }
+        }
+
+        function abrirWhatsAppCotizacion(productId) {
+            const numeroLimpio = limpiarTelefonoWhatsApp(appData.negocio.whatsapp);
+            if (!numeroLimpio) {
+                mostrarToast("Configura un número de WhatsApp válido en el panel de administración.", "error");
+                return;
+            }
+
+            const producto = productId ? appData.productos.find((p) => p.id === productId) : null;
+            const cliente = obtenerClienteActual();
+
+            let texto = `Hola ${appData.negocio.nombre}, me gustaría solicitar una cotización`;
+            if (producto) {
+                texto += ` para *${producto.nombre}* (${formatearPrecioPlano(producto.precioUSD)} por ${producto.unidad || "unidad"})`;
+            } else {
+                texto += ` general de sus servicios de confección, bordados y sublimación`;
+            }
+            texto += ".";
+
+            if (cliente) {
+                texto += `\n\nCliente: ${cliente.nombre}`;
+                if (cliente.empresa) texto += ` (${cliente.empresa})`;
+                if (cliente.telefono) texto += `\nTeléfono: ${cliente.telefono}`;
+                if (cliente.email) texto += `\nCorreo: ${cliente.email}`;
+
+                cliente.cotizaciones = Array.isArray(cliente.cotizaciones) ? cliente.cotizaciones : [];
+                cliente.cotizaciones.unshift({
+                    fecha: new Date().toLocaleString(),
+                    producto: producto ? producto.nombre : "Consulta general",
+                    precio: producto ? formatearPrecioPlano(producto.precioUSD) : "A consultar"
+                });
+                guardarClientes();
+            }
+
+            const url = `https://wa.me/${numeroLimpio}?text=${encodeURIComponent(texto)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+            mostrarToast("Abriendo WhatsApp con tu cotización...", "success");
+        }
+
+        function actualizarEstadoClienteUI() {
+            const label = document.getElementById("client-auth-label");
+            const badge = document.getElementById("client-session-badge");
+            const cliente = obtenerClienteActual();
+
+            if (label) {
+                if (adminUnlocked) {
+                    label.textContent = "Admin • Lucia";
+                } else {
+                    label.textContent = cliente ? cliente.nombre.split(" ")[0] : "Acceso Clientes";
+                }
+            }
+            if (badge) {
+                badge.classList.toggle("hidden", !cliente && !adminUnlocked);
+            }
+        }
+
+        function abrirModalCliente() {
+            if (adminUnlocked) {
+                abrirModalAdmin();
+                return;
+            }
+            const modal = document.getElementById("modal-cliente");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            renderizarContenidoCliente();
+        }
+
+        function cerrarModalCliente() {
+            const modal = document.getElementById("modal-cliente");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function renderizarContenidoCliente() {
+            const body = document.getElementById("cliente-modal-body");
+            if (!body) return;
+
+            const cliente = obtenerClienteActual();
+            if (cliente) {
+                const misPedidos = ordersData.filter((o) => String(o.clienteEmail || "").toLowerCase() === String(cliente.email || "").toLowerCase());
+                const historial = Array.isArray(cliente.cotizaciones) ? cliente.cotizaciones : [];
+                const primerProd = appData.productos[0] || null;
+                const precioInicial = primerProd ? Number(primerProd.precioUSD) || 0 : 0;
+
+                body.innerHTML = `
+                    <div class="space-y-5 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-display font-bold text-base text-slate-900">${escaparHTML(cliente.nombre)}</p>
+                                <p class="text-xs text-slate-500">${escaparHTML(cliente.email)} • ${escaparHTML(cliente.telefono || "")}</p>
+                                ${cliente.empresa ? `<p class="text-xs text-slate-600 font-medium mt-0.5">${escaparHTML(cliente.empresa)}</p>` : ""}
+                            </div>
+                            <button type="button" onclick="cerrarSesionCliente()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+                                Cerrar sesión
+                            </button>
+                        </div>
+
+                        <!-- Hacer Pedido Directo desde la Página -->
+                        <form onsubmit="crearPedidoCliente(event)" class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 text-xs">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Hacer un Pedido con tu Usuario</h4>
+                            ${
+                                appData.productos.length
+                                    ? `
+                                <label class="space-y-1 block">
+                                    <span class="font-semibold text-slate-700">Producto o Servicio</span>
+                                    <select id="pedido-producto-select" onchange="actualizarResumenPedidoCliente()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
+                                        ${appData.productos
+                                            .map(
+                                                (p) => `<option value="${escaparHTML(p.id)}">${escaparHTML(p.nombre)} — $${Number(p.precioUSD).toFixed(2)} (${escaparHTML(p.unidad || "unidad")})</option>`
+                                            )
+                                            .join("")}
+                                    </select>
+                                </label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <label class="space-y-1">
+                                        <span class="font-semibold text-slate-700">Cantidad</span>
+                                        <input type="number" id="pedido-cantidad" min="1" max="5000" value="1" oninput="actualizarResumenPedidoCliente()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    </label>
+                                    <label class="space-y-1">
+                                        <span class="font-semibold text-slate-700">Entrega</span>
+                                        <select id="pedido-entrega" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                            <option value="Retiro en taller">Retiro en taller</option>
+                                            <option value="Envío / Delivery">Envío / Delivery</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <label class="space-y-1 block">
+                                    <span class="font-semibold text-slate-700">Talla, color o detalles de bordado/sublimación</span>
+                                    <textarea id="pedido-notas" rows="2" maxlength="500" placeholder="Ej. Talla M, logo bordado en pecho izquierdo, nombre en manga..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+                                </label>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                    <span class="font-semibold text-slate-600">Total estimado:</span>
+                                    <span id="pedido-total-estimado" class="font-display font-extrabold text-sm text-slate-950">${formatearPrecioPlano(precioInicial)}</span>
+                                </div>
+                                <button type="submit" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);" class="w-full py-2.5 rounded-xl text-white font-bold cursor-pointer shadow-xs">
+                                    Confirmar Pedido
+                                </button>
+                            `
+                                    : `<p class="text-slate-500">No hay productos disponibles en el catálogo en este momento.</p>`
+                            }
+                        </form>
+
+                        <!-- Mis Pedidos Realizados -->
+                        <div class="space-y-2 text-xs">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Mis Pedidos (${misPedidos.length})</h4>
+                            ${
+                                misPedidos.length
+                                    ? misPedidos
+                                          .map((o) => {
+                                              const total = Number(o.totalUSD) || 0;
+                                              const abonado = Number(o.montoAbonado) || 0;
+                                              const restante = Math.max(0, total - abonado);
+                                              const pagoBadge =
+                                                  o.estadoPago === "Cancelado"
+                                                      ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Pagado / Cancelado</span>`
+                                                      : o.estadoPago === "Abono"
+                                                        ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold text-[10px]">Abonó $${abonado.toFixed(2)} (Resta $${restante.toFixed(2)})</span>`
+                                                        : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px]">Pago Pendiente</span>`;
+                                              return `
+                                        <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
+                                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                                <p class="font-bold text-slate-900">${escaparHTML(o.productoNombre)} x${Number(o.cantidad) || 1}</p>
+                                                <div class="flex items-center gap-1.5">
+                                                    ${pagoBadge}
+                                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">${escaparHTML(o.estado || "Recibido")}</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-slate-500">${escaparHTML(o.fecha)} • ${escaparHTML(o.entrega || "Retiro en taller")} • <strong class="text-slate-800">${escaparHTML(o.totalTexto)}</strong>${o.numeroFactura ? ` • Factura #${escaparHTML(o.numeroFactura)}` : ""}</p>
+                                            ${o.notas ? `<p class="text-slate-600 italic">Nota: ${escaparHTML(o.notas)}</p>` : ""}
+                                        </div>
+                                    `;
+                                          })
+                                          .join("")
+                                    : `<p class="text-slate-500 py-2">Aún no has realizado pedidos directos desde tu cuenta.</p>`
+                            }
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Historial de Cotizaciones WhatsApp (${historial.length})</h4>
+                            ${
+                                historial.length
+                                    ? historial
+                                          .map(
+                                              (h) => `
+                                        <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2 text-xs">
+                                            <div>
+                                                <p class="font-bold text-slate-900">${escaparHTML(h.producto)}</p>
+                                                <p class="text-slate-400">${escaparHTML(h.fecha)}</p>
+                                            </div>
+                                            <span class="font-bold text-emerald-700">${escaparHTML(h.precio)}</span>
+                                        </div>
+                                    `
+                                          )
+                                          .join("")
+                                    : `<p class="text-xs text-slate-500 py-2">Aún no has enviado cotizaciones desde tu cuenta.</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const segBloqueo = obtenerSegundosBloqueoRestantes();
+
+            body.innerHTML = `
+                <div class="space-y-5 text-xs">
+                    ${
+                        segBloqueo > 0
+                            ? `
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold flex items-center gap-2.5">
+                            <i class="fa-solid fa-shield-halved text-rose-600 text-base"></i>
+                            <span>Seguridad activa: demasiados intentos fallidos. Espera ${segBloqueo}s antes de intentar de nuevo.</span>
+                        </div>
+                    `
+                            : ""
+                    }
+
+                    <form onsubmit="iniciarSesionCliente(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Iniciar Sesión</h4>
+                            <button type="button" onclick="mostrarRecuperacionCliente()" class="text-[11px] font-semibold text-sky-700 hover:underline cursor-pointer">
+                                ¿Olvidaste tu contraseña?
+                            </button>
+                        </div>
+                        <input type="email" id="login-cliente-email" required placeholder="Correo electrónico" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                        <input type="password" id="login-cliente-pass" required placeholder="Contraseña" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer">Entrar</button>
+                    </form>
+
+                    <div id="cliente-recovery-box" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                        <p class="font-bold text-slate-900">Recuperar Contraseña</p>
+                        <p class="text-slate-600">Ingresa tu correo registrado para enviar tu código de verificación de 6 dígitos.</p>
+                        <div class="flex gap-2">
+                            <input type="email" id="cliente-recovery-email" placeholder="Correo registrado" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <button type="button" onclick="enviarCodigoRecuperacionUnificado()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold cursor-pointer shrink-0">Enviar código</button>
+                        </div>
+                        <div id="cliente-recovery-step" class="hidden space-y-2 pt-2 border-t border-amber-200">
+                            <p class="text-slate-600">Introduce el código de 6 dígitos que recibiste en tu correo y escribe tu nueva contraseña:</p>
+                            <input type="text" id="cliente-recovery-code" maxlength="6" placeholder="Código de 6 dígitos" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <input type="password" id="cliente-recovery-new-pass" minlength="6" placeholder="Nueva contraseña (mín. 6 caracteres)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <button type="button" onclick="confirmarCambioClaveUnificado()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">Guardar nueva contraseña</button>
+                        </div>
+                    </div>
+
+                    <form onsubmit="registrarCliente(event)" class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                        <h4 class="font-display font-bold text-sm text-slate-900">Crear Cuenta de Cliente</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="reg-cliente-nombre" required maxlength="80" placeholder="Nombre completo" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                            <input type="tel" id="reg-cliente-tel" required maxlength="25" placeholder="Teléfono / WhatsApp" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="email" id="reg-cliente-email" required maxlength="100" placeholder="Correo electrónico" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="reg-cliente-empresa" maxlength="80" placeholder="Empresa o colegio (opcional)" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <input type="password" id="reg-cliente-pass" required minlength="6" placeholder="Crea una contraseña (mín. 6 caracteres)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">Registrarme</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function mostrarRecuperacionCliente() {
+            const box = document.getElementById("cliente-recovery-box");
+            if (box) box.classList.toggle("hidden");
+        }
+
+        function actualizarResumenPedidoCliente() {
+            const selectEl = document.getElementById("pedido-producto-select");
+            const cantEl = document.getElementById("pedido-cantidad");
+            const totalEl = document.getElementById("pedido-total-estimado");
+            if (!selectEl || !cantEl || !totalEl) return;
+
+            const prod = appData.productos.find((p) => p.id === selectEl.value);
+            const cant = Math.max(1, Number(cantEl.value) || 1);
+            const subtotalUSD = (Number(prod?.precioUSD) || 0) * cant;
+            totalEl.textContent = formatearPrecioPlano(subtotalUSD);
+        }
+
+        function crearPedidoCliente(e) {
+            e.preventDefault();
+            const cliente = obtenerClienteActual();
+            if (!cliente) {
+                mostrarToast("Debes iniciar sesión como cliente.", "error");
+                return;
+            }
+
+            const prodId = document.getElementById("pedido-producto-select")?.value;
+            const producto = appData.productos.find((p) => p.id === prodId);
+            if (!producto) {
+                mostrarToast("Selecciona un producto válido.", "error");
+                return;
+            }
+
+            const cantidad = Math.max(1, Math.min(5000, Number(document.getElementById("pedido-cantidad")?.value) || 1));
+            const entrega = document.getElementById("pedido-entrega")?.value || "Retiro en taller";
+            const notas = (document.getElementById("pedido-notas")?.value || "").trim().slice(0, 500);
+            const totalUSD = (Number(producto.precioUSD) || 0) * cantidad;
+
+            ordersData.unshift({
+                id: `ped-${Date.now()}`,
+                fecha: new Date().toLocaleString(),
+                clienteNombre: cliente.nombre,
+                clienteEmail: cliente.email,
+                clienteTelefono: cliente.telefono || "",
+                clienteEmpresa: cliente.empresa || "",
+                productoId: producto.id,
+                productoNombre: producto.nombre,
+                cantidad,
+                entrega,
+                notas,
+                totalUSD,
+                totalTexto: formatearPrecioPlano(totalUSD),
+                estado: "Recibido",
+                estadoPago: "Pendiente",
+                montoAbonado: 0,
+                numeroFactura: ""
+            });
+            guardarPedidos();
+            renderizarContenidoCliente();
+            mostrarToast("¡Pedido registrado! Puedes ver su estado aquí mismo.", "success");
+        }
+
+        async function despacharCodigoPorCorreo(correoDestino, code, tipoUsuario) {
+            const nombreTaller = appData.negocio.nombre || "Lucia Gabriela Sublimación y Bordados";
+            const asunto = `Código de recuperación (${tipoUsuario}): ${code} - ${nombreTaller}`;
+            const mensajeCuerpo = `Hola,\n\nTu código de verificación de 6 dígitos para recuperar tu clave de ${tipoUsuario} en ${nombreTaller} es:\n\nCÓDIGO: ${code}\n\nIntroduce este número de 6 dígitos en la página para crear tu nueva contraseña.\nSi no solicitaste este cambio, ignora este mensaje.`;
+
+            const pubKey = (appData.negocio.emailjsPublicKey || "").trim();
+            const serviceId = (appData.negocio.emailjsServiceId || "").trim();
+            const templateId = (appData.negocio.emailjsTemplateId || "").trim();
+
+            if (pubKey && serviceId && templateId) {
+                try {
+                    const resp = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            service_id: serviceId,
+                            template_id: templateId,
+                            user_id: pubKey,
+                            template_params: {
+                                to_email: correoDestino,
+                                user_email: correoDestino,
+                                email: correoDestino,
+                                to_name: tipoUsuario,
+                                subject: asunto,
+                                code: code,
+                                codigo: code,
+                                verification_code: code,
+                                passcode: code,
+                                message: mensajeCuerpo
+                            }
+                        })
+                    });
+                    if (resp.ok) {
+                        return { enviadoAutomatico: true, metodo: "EmailJS" };
+                    }
+                } catch (err) {
+                    // Continuar con FormSubmit si EmailJS falla
+                }
+            }
+
+            try {
+                const respFormSubmit = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(correoDestino)}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json"
+                    },
+                    body: JSON.stringify({
+                        _subject: asunto,
+                        _captcha: "false",
+                        _template: "box",
+                        Taller: nombreTaller,
+                        Tipo_Cuenta: tipoUsuario,
+                        Codigo_De_Verificacion: code,
+                        Mensaje: mensajeCuerpo
+                    })
+                });
+                const data = await respFormSubmit.json().catch(() => ({}));
+                if (respFormSubmit.ok && (data.success === "true" || data.success === true || respFormSubmit.status === 200)) {
+                    return { enviadoAutomatico: true, metodo: "FormSubmit" };
+                }
+            } catch (err) {
+                // Fallback a mailto si no hay conexión o bloqueador activo
+            }
+
+            const mailtoUrl = `mailto:${encodeURIComponent(correoDestino)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensajeCuerpo)}`;
+            window.open(mailtoUrl, "_blank");
+            return { enviadoAutomatico: false, metodo: "mailto" };
+        }
+
+        async function enviarCodigoRecuperacionUnificado() {
+            const segBloqueo = obtenerSegundosBloqueoRestantes();
+            if (segBloqueo > 0) {
+                mostrarToast(`Espera ${segBloqueo}s por seguridad antes de solicitar otro código.`, "error");
+                return;
+            }
+
+            const emailInput = document.getElementById("cliente-recovery-email");
+            const email = (emailInput ? emailInput.value : "").trim().toLowerCase();
+
+            if (!esCorreoValido(email)) {
+                mostrarToast("Ingresa un correo electrónico válido.", "error");
+                return;
+            }
+
+            if (email === ADMIN_MASTER_EMAIL.toLowerCase()) {
+                const code = String(Math.floor(100000 + Math.random() * 900000));
+                codigoRecuperacionActivo = code;
+                codigoRecuperacionClienteActivo = null;
+                clienteRecuperandoEmail = ADMIN_MASTER_EMAIL;
+
+                mostrarToast("Enviando código de 6 dígitos a tu correo...", "info");
+                const res = await despacharCodigoPorCorreo(ADMIN_MASTER_EMAIL, code, "Administrador");
+                const stepEl = document.getElementById("cliente-recovery-step");
+                if (stepEl) stepEl.classList.remove("hidden");
+                mostrarToast(
+                    res.enviadoAutomatico
+                        ? "Código enviado a sublimacionybordadoslglucia@gmail.com (revisa Recibidos o Spam)."
+                        : "Se abrió tu app de correo con el código listo para enviar.",
+                    "success"
+                );
+                return;
+            }
+
+            const found = clientsData.find((c) => String(c.email || "").toLowerCase() === email);
+            if (!found) {
+                mostrarToast("No encontramos ninguna cuenta registrada con ese correo.", "error");
+                return;
+            }
+
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            codigoRecuperacionClienteActivo = code;
+            codigoRecuperacionActivo = null;
+            clienteRecuperandoEmail = found.email;
+
+            mostrarToast("Enviando código de 6 dígitos al correo del cliente...", "info");
+            const res = await despacharCodigoPorCorreo(found.email, code, "Cliente");
+            const stepEl = document.getElementById("cliente-recovery-step");
+            if (stepEl) stepEl.classList.remove("hidden");
+            mostrarToast(
+                res.enviadoAutomatico
+                    ? "Código de 6 dígitos enviado al correo (revisa Recibidos o Spam)."
+                    : "Se abrió tu app de correo con el código listo para enviar.",
+                "success"
+            );
+        }
+
+        function confirmarCambioClaveUnificado() {
+            const codeVal = (document.getElementById("cliente-recovery-code")?.value || "").trim();
+            const newPass = document.getElementById("cliente-recovery-new-pass")?.value || "";
+
+            if (newPass.length < 6) {
+                mostrarToast("La nueva contraseña debe tener al menos 6 caracteres.", "error");
+                return;
+            }
+
+            if (clienteRecuperandoEmail && clienteRecuperandoEmail.toLowerCase() === ADMIN_MASTER_EMAIL.toLowerCase()) {
+                if (!codigoRecuperacionActivo || codeVal !== codigoRecuperacionActivo) {
+                    const fallo = registrarIntentoFallidoAcceso();
+                    mostrarToast(
+                        fallo.bloqueado
+                            ? `Demasiados códigos incorrectos. Bloqueado por ${fallo.segundos}s.`
+                            : `Código incorrecto. Te quedan ${fallo.restantes} intentos.`,
+                        "error"
+                    );
+                    if (fallo.bloqueado) renderizarContenidoCliente();
+                    return;
+                }
+                limpiarIntentosFallidosAcceso();
+                guardarClaveAdmin(newPass);
+                codigoRecuperacionActivo = null;
+                clienteRecuperandoEmail = null;
+                adminUnlocked = true;
+                cerrarModalCliente();
+                actualizarEstadoClienteUI();
+                abrirModalAdmin();
+                mostrarToast("Clave de administrador actualizada. Bienvenida al panel.", "success");
+                return;
+            }
+
+            if (!codigoRecuperacionClienteActivo || codeVal !== codigoRecuperacionClienteActivo) {
+                const fallo = registrarIntentoFallidoAcceso();
+                mostrarToast(
+                    fallo.bloqueado
+                        ? `Demasiados códigos incorrectos. Bloqueado por ${fallo.segundos}s.`
+                        : `Código incorrecto. Te quedan ${fallo.restantes} intentos.`,
+                    "error"
+                );
+                if (fallo.bloqueado) renderizarContenidoCliente();
+                return;
+            }
+
+            const idx = clientsData.findIndex((c) => String(c.email || "").toLowerCase() === String(clienteRecuperandoEmail || "").toLowerCase());
+            if (idx === -1) {
+                mostrarToast("No se pudo localizar la cuenta del cliente.", "error");
+                return;
+            }
+
+            limpiarIntentosFallidosAcceso();
+            clientsData[idx].pass = newPass;
+            guardarClientes();
+            const emailRestaurado = clientsData[idx].email;
+            codigoRecuperacionClienteActivo = null;
+            clienteRecuperandoEmail = null;
+            guardarSesion(emailRestaurado);
+            actualizarEstadoClienteUI();
+            renderizarContenidoCliente();
+            mostrarToast("Contraseña actualizada e iniciaste sesión.", "success");
+        }
+
+        function registrarCliente(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("reg-cliente-nombre").value.trim().slice(0, 80);
+            const telefono = limpiarTelefonoWhatsApp(document.getElementById("reg-cliente-tel").value);
+            const email = document.getElementById("reg-cliente-email").value.trim().toLowerCase();
+            const empresa = document.getElementById("reg-cliente-empresa").value.trim().slice(0, 80);
+            const pass = document.getElementById("reg-cliente-pass").value;
+
+            if (!esCorreoValido(email)) {
+                mostrarToast("Ingresa un correo electrónico válido.", "error");
+                return;
+            }
+
+            if (telefono.length < 7) {
+                mostrarToast("Ingresa un número de teléfono o WhatsApp válido.", "error");
+                return;
+            }
+
+            if (pass.length < 6) {
+                mostrarToast("La contraseña debe tener al menos 6 caracteres.", "error");
+                return;
+            }
+
+            if (email === ADMIN_MASTER_EMAIL.toLowerCase()) {
+                mostrarToast("Ese correo pertenece a la administración. Usa Iniciar Sesión.", "error");
+                return;
+            }
+
+            if (clientsData.some((c) => c.email.toLowerCase() === email)) {
+                mostrarToast("Ese correo ya está registrado.", "error");
+                return;
+            }
+
+            clientsData.push({
+                id: `cli-${Date.now()}`,
+                nombre,
+                telefono,
+                email,
+                empresa,
+                pass,
+                cotizaciones: []
+            });
+            guardarClientes();
+            guardarSesion(email);
+            actualizarEstadoClienteUI();
+            renderizarContenidoCliente();
+            mostrarToast(`¡Bienvenido, ${nombre}!`, "success");
+        }
+
+        function iniciarSesionCliente(e) {
+            e.preventDefault();
+            const segBloqueo = obtenerSegundosBloqueoRestantes();
+            if (segBloqueo > 0) {
+                mostrarToast(`Seguridad activa: espera ${segBloqueo}s antes de volver a intentar.`, "error");
+                return;
+            }
+
+            const email = document.getElementById("login-cliente-email").value.trim().toLowerCase();
+            const pass = document.getElementById("login-cliente-pass").value;
+
+            if (!esCorreoValido(email)) {
+                mostrarToast("Ingresa un correo electrónico válido.", "error");
+                return;
+            }
+
+            if (email === ADMIN_MASTER_EMAIL.toLowerCase()) {
+                if (pass === obtenerClaveAdmin()) {
+                    limpiarIntentosFallidosAcceso();
+                    adminUnlocked = true;
+                    cerrarModalCliente();
+                    actualizarEstadoClienteUI();
+                    abrirModalAdmin();
+                    mostrarToast("Bienvenida al Panel de Administración.", "success");
+                } else {
+                    const fallo = registrarIntentoFallidoAcceso();
+                    mostrarToast(
+                        fallo.bloqueado
+                            ? `Demasiados intentos fallidos. Acceso bloqueado por ${fallo.segundos}s.`
+                            : `Credenciales incorrectas. Te quedan ${fallo.restantes} intentos.`,
+                        "error"
+                    );
+                    if (fallo.bloqueado) renderizarContenidoCliente();
+                }
+                return;
+            }
+
+            const found = clientsData.find((c) => c.email.toLowerCase() === email && c.pass === pass);
+            if (!found) {
+                const fallo = registrarIntentoFallidoAcceso();
+                mostrarToast(
+                    fallo.bloqueado
+                        ? `Demasiados intentos fallidos. Espera ${fallo.segundos}s.`
+                        : `Correo o contraseña incorrectos. Te quedan ${fallo.restantes} intentos.`,
+                    "error"
+                );
+                if (fallo.bloqueado) renderizarContenidoCliente();
+                return;
+            }
+
+            limpiarIntentosFallidosAcceso();
+            guardarSesion(found.email);
+            actualizarEstadoClienteUI();
+            renderizarContenidoCliente();
+            mostrarToast(`Sesión iniciada como ${found.nombre}`, "success");
+        }
+
+        function cerrarSesionCliente() {
+            guardarSesion(null);
+            actualizarEstadoClienteUI();
+            renderizarContenidoCliente();
+            mostrarToast("Sesión cerrada.", "info");
+        }
+
+        function abrirModalAdmin() {
+            if (!adminUnlocked) {
+                abrirModalCliente();
+                return;
+            }
+            const modal = document.getElementById("modal-admin");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            renderizarContenidoAdmin();
+        }
+
+        function cerrarModalAdmin() {
+            const modal = document.getElementById("modal-admin");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function renderizarContenidoAdmin() {
+            const body = document.getElementById("admin-modal-body");
+            if (!body) return;
+
+            if (!adminUnlocked) {
+                cerrarModalAdmin();
+                abrirModalCliente();
+                return;
+            }
+
+            const tabs = [
+                { id: "general", label: "1. Negocio, WhatsApp y Temas" },
+                { id: "catalogo", label: "2. Catálogo y Precios" },
+                { id: "servicios", label: "3. Servicios y Portada" },
+                { id: "pedidos", label: "4. Pedidos y Facturación" },
+                { id: "clientes", label: "5. Base de Clientes" },
+                { id: "sistema", label: "6. Correo, Caché y Respaldo" }
+            ];
+
+            body.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${tabs
+                                .map(
+                                    (t) => `
+                                <button type="button"
+                                        onclick="cambiarTabAdmin('${t.id}')"
+                                        class="${adminActiveTab === t.id ? "bg-slate-900 text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700"} px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition">
+                                    ${t.label}
+                                </button>
+                            `
+                                )
+                                .join("")}
+                        </div>
+                        <button type="button" onclick="bloquearAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+                            Cerrar Sesión Admin
+                        </button>
+                    </div>
+
+                    <div id="admin-tab-content"></div>
+                </div>
+            `;
+
+            renderizarTabAdmin();
+        }
+
+        function bloquearAdmin() {
+            adminUnlocked = false;
+            codigoRecuperacionActivo = null;
+            actualizarEstadoClienteUI();
+            cerrarModalAdmin();
+            mostrarToast("Sesión de administrador cerrada.", "info");
+        }
+
+        function cambiarTabAdmin(tabId) {
+            adminActiveTab = tabId;
+            renderizarTabAdmin();
+        }
+
+        function renderizarTabAdmin() {
+            const container = document.getElementById("admin-tab-content");
+            if (!container) return;
+
+            if (adminActiveTab === "general") {
+                const temasEntries = Object.entries(TEMAS_FESTIVOS);
+                const waActual = limpiarTelefonoWhatsApp(appData.negocio.whatsapp);
+                container.innerHTML = `
+                    <form onsubmit="guardarAjustesGeneralesAdmin(event)" class="space-y-6">
+                        <!-- Selector de Temas Visuales Animados (Exclusivo Admin) -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-display font-bold text-sm text-slate-900">Temas Visuales Animados y Estacionales</h5>
+                                <span class="text-[11px] font-semibold text-slate-500">Solo visible en Admin</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                                ${temasEntries
+                                    .map(([key, t]) => {
+                                        const selected = appData.temaActivo === key;
+                                        return `
+                                        <button type="button"
+                                                onclick="seleccionarTemaAdmin('${key}')"
+                                                class="${selected ? "ring-2 ring-slate-900 bg-white border-slate-900" : "bg-white/80 hover:bg-white border-slate-200"} p-3 rounded-2xl border text-left transition cursor-pointer flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-xl shrink-0 shadow-2xs" style="background: ${t.swatch};"></span>
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-xs text-slate-900 truncate">${escaparHTML(t.nombre)}</p>
+                                                <p class="text-[10px] text-slate-500 truncate">${escaparHTML(t.estadoTag)}</p>
+                                            </div>
+                                        </button>
+                                    `;
+                                    })
+                                    .join("")}
+                            </div>
+
+                            <label class="flex items-center gap-2 pt-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="admin-usar-colores-custom" ${appData.usarColoresPersonalizados ? "checked" : ""}>
+                                <span>Usar paleta de colores personalizada en lugar de los colores del tema</span>
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                                <label class="space-y-1">
+                                    <span class="text-slate-600 block">Primario</span>
+                                    <input type="color" id="admin-color-primario" value="${escaparHTML(appData.colores.primario)}" class="w-full h-9 rounded-lg cursor-pointer">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="text-slate-600 block">Secundario</span>
+                                    <input type="color" id="admin-color-claro" value="${escaparHTML(appData.colores.primarioClaro)}" class="w-full h-9 rounded-lg cursor-pointer">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="text-slate-600 block">Acento</span>
+                                    <input type="color" id="admin-color-acento" value="${escaparHTML(appData.colores.acento)}" class="w-full h-9 rounded-lg cursor-pointer">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="text-slate-600 block">Fondo</span>
+                                    <input type="color" id="admin-color-fondo" value="${escaparHTML(appData.colores.fondo)}" class="w-full h-9 rounded-lg cursor-pointer">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Logo y Marca -->
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Logo e Identidad en Portada</h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Nombre del Negocio</span>
+                                    <input type="text" id="admin-negocio-nombre" value="${escaparHTML(appData.negocio.nombre)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Eslogan</span>
+                                    <input type="text" id="admin-negocio-eslogan" value="${escaparHTML(appData.negocio.eslogan)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Título del Logo en Portada</span>
+                                    <input type="text" id="admin-logo-titulo" value="${escaparHTML(appData.logo.tituloPortada)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">URL Imagen del Logo</span>
+                                    <input type="text" id="admin-logo-url" value="${escaparHTML(appData.logo.imagen)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 text-xs">
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-800 cursor-pointer">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Subir Logo desde dispositivo</span>
+                                    <input type="file" accept="image/*" onchange="subirImagenAInput(event, 'admin-logo-url')" class="hidden">
+                                </label>
+                                <input type="text" id="admin-logo-subtitulo" value="${escaparHTML(appData.logo.subtituloPortada)}" placeholder="Descripción corta del logo" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+
+                        <!-- Contacto y Moneda -->
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="font-display font-bold text-sm text-slate-900">Editar Número de WhatsApp, Ubicación y Conversión</h5>
+                                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i>Activo: +${escaparHTML(waActual)}
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Teléfono WhatsApp (código país + número, ej. 584141234567)</span>
+                                    <input type="tel" id="admin-negocio-wa" value="${escaparHTML(waActual)}" placeholder="584140000000" required class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 font-bold text-slate-900">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Correo de Contacto</span>
+                                    <input type="email" id="admin-negocio-correo" value="${escaparHTML(appData.negocio.correo)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Dirección</span>
+                                    <input type="text" id="admin-negocio-dir" value="${escaparHTML(appData.negocio.direccion)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                                <label class="space-y-1">
+                                    <span class="font-semibold text-slate-700">Horario</span>
+                                    <input type="text" id="admin-negocio-horario" value="${escaparHTML(appData.negocio.horario)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </label>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs">
+                                <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="admin-moneda-activa" ${appData.negocio.monedaSecundariaActiva ? "checked" : ""}>
+                                    <span>Mostrar conversión en moneda secundaria</span>
+                                </label>
+                                <input type="number" step="0.01" id="admin-tasa-cambio" value="${Number(appData.negocio.tasaCambio) || 0}" class="w-28 px-2.5 py-1.5 rounded-xl border border-slate-300">
+                                <input type="text" id="admin-etiqueta-moneda" value="${escaparHTML(appData.negocio.etiquetaMonedaSecundaria || "Bs.")}" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer shadow-sm">
+                            Guardar Cambios Generales
+                        </button>
+                    </form>
+                `;
+                return;
+            }
+
+            if (adminActiveTab === "catalogo") {
+                const editando = editingProductId ? appData.productos.find((p) => p.id === editingProductId) : null;
+                container.innerHTML = `
+                    <div class="space-y-5 text-xs">
+                        <form onsubmit="guardarProductoAdmin(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-display font-bold text-sm text-slate-900">${editando ? "Editar Producto" : "Agregar Nuevo Producto"}</h5>
+                                ${editando ? `<button type="button" onclick="cancelarEdicionProducto()" class="text-rose-600 font-semibold cursor-pointer">Cancelar edición</button>` : ""}
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="prod-nombre" required value="${escaparHTML(editando?.nombre || "")}" placeholder="Nombre del producto" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <select id="prod-categoria" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    ${appData.categorias
+                                        .map((c) => `<option value="${escaparHTML(c.id)}" ${editando?.categoria === c.id ? "selected" : ""}>${escaparHTML(c.nombre)}</option>`)
+                                        .join("")}
+                                </select>
+                                <input type="number" step="0.01" min="0" id="prod-precio" required value="${editando ? Number(editando.precioUSD) : ""}" placeholder="Precio en USD ($)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <input type="text" id="prod-unidad" value="${escaparHTML(editando?.unidad || "unidad")}" placeholder="Unidad (ej. unidad, conjunto)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="prod-badge" value="${escaparHTML(editando?.badge || "")}" placeholder="Etiqueta (ej. Más vendida)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <div class="flex gap-1.5">
+                                    <input type="text" id="prod-imagen" value="${escaparHTML(editando?.imagen || "")}" placeholder="URL de imagen" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <label class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-semibold text-slate-800 cursor-pointer shrink-0 flex items-center">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <input type="file" accept="image/*" onchange="subirImagenAInput(event, 'prod-imagen')" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                            <textarea id="prod-desc" rows="2" placeholder="Descripción del producto o acabado..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">${escaparHTML(editando?.descripcion || "")}</textarea>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer">
+                                ${editando ? "Guardar Cambios del Producto" : "Agregar al Catálogo"}
+                            </button>
+                        </form>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Productos Activos (${appData.productos.length})</h5>
+                            <div class="space-y-2">
+                                ${appData.productos
+                                    .map(
+                                        (p) => `
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img src="${escaparHTML(p.imagen || "")}" onerror="this.src='https://placehold.co/80x80/0C4A6E/FFFFFF?text=IMG'" class="w-11 h-11 rounded-lg object-cover shrink-0">
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-slate-900 truncate">${escaparHTML(p.nombre)}</p>
+                                                <p class="text-slate-500">$${Number(p.precioUSD).toFixed(2)} • ${escaparHTML(obtenerNombreCategoria(p.categoria))}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <button type="button" onclick="editarProductoAdmin('${escaparHTML(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold cursor-pointer">Editar</button>
+                                            <button type="button" onclick="eliminarProductoAdmin('${escaparHTML(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Eliminar</button>
+                                        </div>
+                                    </div>
+                                `
+                                    )
+                                    .join("")}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (adminActiveTab === "servicios") {
+                container.innerHTML = `
+                    <form onsubmit="guardarPortadaYServiciosAdmin(event)" class="space-y-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Textos e Imagen de Portada</h5>
+                            <label class="space-y-1 block">
+                                <span class="font-semibold text-slate-700">Etiqueta superior</span>
+                                <input type="text" id="hero-badge-input" value="${escaparHTML(appData.hero.badge)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            </label>
+                            <label class="space-y-1 block">
+                                <span class="font-semibold text-slate-700">Título principal</span>
+                                <input type="text" id="hero-titulo-input" value="${escaparHTML(appData.hero.titulo)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            </label>
+                            <label class="space-y-1 block">
+                                <span class="font-semibold text-slate-700">Subtítulo</span>
+                                <textarea id="hero-subtitulo-input" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">${escaparHTML(appData.hero.subtitulo)}</textarea>
+                            </label>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="text" id="hero-imagen-input" value="${escaparHTML(appData.hero.imagen)}" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 font-semibold text-slate-800 cursor-pointer">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span>Subir foto portada</span>
+                                    <input type="file" accept="image/*" onchange="subirImagenAInput(event, 'hero-imagen-input')" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Bloques de Servicios / Beneficios</h5>
+                            ${appData.beneficios
+                                .map(
+                                    (b, idx) => `
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                    <input type="text" id="ben-titulo-${idx}" value="${escaparHTML(b.titulo)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+                                    <input type="text" id="ben-desc-${idx}" value="${escaparHTML(b.descripcion)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                                </div>
+                            `
+                                )
+                                .join("")}
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
+                            Guardar Portada y Servicios
+                        </button>
+                    </form>
+                `;
+                return;
+            }
+
+            if (adminActiveTab === "pedidos") {
+                const pedidosActivos = ordersData.filter((o) => !(o.estado === "Entregado" && o.estadoPago === "Cancelado"));
+                const pedidosFacturadosEntregados = ordersData.filter((o) => o.estado === "Entregado" && o.estadoPago === "Cancelado");
+                const listaMostrar = adminOrdersSubTab === "activos" ? pedidosActivos : pedidosFacturadosEntregados;
+
+                container.innerHTML = `
+                    <div class="space-y-5 text-xs">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="font-display font-bold text-sm text-slate-900">Control de Pedidos, Abonos y Facturación</h5>
+                                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                                    <button type="button"
+                                            onclick="cambiarSubTabPedidosAdmin('activos')"
+                                            class="${adminOrdersSubTab === "activos" ? "bg-slate-900 text-white shadow-2xs" : "text-slate-700 hover:bg-white"} px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">
+                                        Pedidos Activos (${pedidosActivos.length})
+                                    </button>
+                                    <button type="button"
+                                            onclick="cambiarSubTabPedidosAdmin('facturados')"
+                                            class="${adminOrdersSubTab === "facturados" ? "bg-emerald-700 text-white shadow-2xs" : "text-slate-700 hover:bg-white"} px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">
+                                        Facturados y Entregados (${pedidosFacturadosEntregados.length})
+                                    </button>
+                                </div>
+                            </div>
+
+                            ${
+                                listaMostrar.length
+                                    ? listaMostrar
+                                          .map((o) => {
+                                              const total = Number(o.totalUSD) || 0;
+                                              const abonado = Number(o.montoAbonado) || 0;
+                                              const restante = Math.max(0, total - abonado);
+                                              const estadoPago = o.estadoPago || "Pendiente";
+                                              return `
+                                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                            <div class="flex flex-wrap items-start justify-between gap-2">
+                                                <div>
+                                                    <p class="font-bold text-slate-900 text-sm">${escaparHTML(o.productoNombre)} x${Number(o.cantidad) || 1} — <span class="text-emerald-700">${escaparHTML(o.totalTexto)}</span></p>
+                                                    <p class="text-slate-600 font-medium">${escaparHTML(o.clienteNombre)} • ${escaparHTML(o.clienteTelefono || "Sin teléfono")} • ${escaparHTML(o.clienteEmail)}</p>
+                                                    <p class="text-slate-400">${escaparHTML(o.fecha)} • Entrega: <strong class="text-slate-700">${escaparHTML(o.entrega || "Retiro en taller")}</strong></p>
+                                                </div>
+                                                <div class="flex flex-wrap items-center gap-1.5">
+                                                    <select onchange="cambiarEstadoPedidoAdmin('${escaparHTML(o.id)}', this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-800">
+                                                        ${["Recibido", "En producción", "Listo para entrega", "Entregado"]
+                                                            .map((st) => `<option value="${st}" ${o.estado === st ? "selected" : ""}>${st}</option>`)
+                                                            .join("")}
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            ${o.notas ? `<p class="text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200/80">Detalle: ${escaparHTML(o.notas)}</p>` : ""}
+
+                                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-200/80 items-center">
+                                                <label class="space-y-0.5">
+                                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Estado de Pago</span>
+                                                    <select onchange="actualizarPagoPedidoAdmin('${escaparHTML(o.id)}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800">
+                                                        <option value="Pendiente" ${estadoPago === "Pendiente" ? "selected" : ""}>Pendiente</option>
+                                                        <option value="Abono" ${estadoPago === "Abono" ? "selected" : ""}>Abonó (Parcial)</option>
+                                                        <option value="Cancelado" ${estadoPago === "Cancelado" ? "selected" : ""}>Cancelado (Pagado Total)</option>
+                                                    </select>
+                                                </label>
+
+                                                <label class="space-y-0.5">
+                                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Monto Abonado ($)</span>
+                                                    <input type="number" step="0.01" min="0" max="${total}" value="${abonado}" onchange="actualizarMontoAbonoAdmin('${escaparHTML(o.id)}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                                                </label>
+
+                                                <label class="space-y-0.5">
+                                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">N° Factura / Recibo</span>
+                                                    <input type="text" value="${escaparHTML(o.numeroFactura || "")}" placeholder="Ej. FAC-001" onchange="actualizarFacturaPedidoAdmin('${escaparHTML(o.id)}', this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white">
+                                                </label>
+
+                                                <div class="p-2 rounded-xl bg-white border border-slate-200 text-right">
+                                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Saldo Restante</span>
+                                                    <span class="font-display font-extrabold text-sm ${restante > 0 ? "text-rose-600" : "text-emerald-600"}">$${restante.toFixed(2)}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                          })
+                                          .join("")
+                                    : `<p class="text-slate-500 py-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">${
+                                          adminOrdersSubTab === "activos"
+                                              ? "No hay pedidos activos pendientes en este momento."
+                                              : "Aún no hay pedidos marcados como Entregados y Cancelados (Pagados)."
+                                      }</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (adminActiveTab === "clientes") {
+                container.innerHTML = `
+                    <div class="space-y-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-display font-bold text-sm text-slate-900">Base de Datos de Clientes Registrados (${clientsData.length})</h5>
+                                <span class="text-slate-500">Historial individual y saldos</span>
+                            </div>
+                            ${
+                                clientsData.length
+                                    ? clientsData
+                                          .map((c) => {
+                                              const pedidosCli = ordersData.filter((o) => String(o.clienteEmail || "").toLowerCase() === String(c.email || "").toLowerCase());
+                                              const deudaCli = pedidosCli.reduce((acc, o) => acc + Math.max(0, (Number(o.totalUSD) || 0) - (Number(o.montoAbonado) || 0)), 0);
+                                              const telLimpio = limpiarTelefonoWhatsApp(c.telefono);
+                                              return `
+                                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div class="space-y-0.5">
+                                                <p class="font-bold text-sm text-slate-900">${escaparHTML(c.nombre)} ${c.empresa ? `<span class="text-slate-500 font-normal">(${escaparHTML(c.empresa)})</span>` : ""}</p>
+                                                <p class="text-slate-600"><i class="fa-regular fa-envelope mr-1 text-slate-400"></i>${escaparHTML(c.email)}</p>
+                                                <p class="text-slate-600"><i class="fa-brands fa-whatsapp mr-1 text-emerald-600"></i>${escaparHTML(c.telefono || "Sin teléfono")}</p>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">${pedidosCli.length} pedidos</span>
+                                                <span class="px-2.5 py-1 rounded-full ${deudaCli > 0 ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"} font-semibold">
+                                                    ${deudaCli > 0 ? `Saldo pendiente: $${deudaCli.toFixed(2)}` : "Al día ($0.00)"}
+                                                </span>
+                                                ${
+                                                    telLimpio
+                                                        ? `<a href="https://wa.me/${telLimpio}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold inline-flex items-center gap-1">
+                                                            <i class="fa-brands fa-whatsapp"></i> Chat
+                                                           </a>`
+                                                        : ""
+                                                }
+                                            </div>
+                                        </div>
+                                    `;
+                                          })
+                                          .join("")
+                                    : `<p class="text-slate-500 py-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">Aún no hay clientes registrados.</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (adminActiveTab === "sistema") {
+                const usoBytes = calcularUsoAlmacenamientoBytes();
+                const usoKB = (usoBytes / 1024).toFixed(1);
+                const porcentajeUso = Math.min(100, Math.round((usoBytes / (5 * 1024 * 1024)) * 100));
+
+                container.innerHTML = `
+                    <div class="space-y-4 text-xs">
+                        <!-- Optimización de Memoria y Limpieza de Caché -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="font-display font-bold text-sm text-slate-900">Rendimiento, Almacenamiento y Caché</h5>
+                                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-bold text-slate-700">
+                                    Uso actual: ${usoKB} KB (${porcentajeUso}% de 5 MB)
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                <div class="h-full ${porcentajeUso > 75 ? "bg-rose-500" : "bg-emerald-500"}" style="width: ${porcentajeUso}%"></div>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">
+                                Las imágenes subidas se comprimen automáticamente para evitar que la página se ponga lenta o se llene la memoria. Si notas lentitud, puedes limpiar la caché temporal o recargar la página limpia.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button type="button" onclick="optimizarYLimpiarCache()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold cursor-pointer inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-broom"></i>
+                                    <span>Limpiar Caché y Optimizar Memoria</span>
+                                </button>
+                                <button type="button" onclick="recargarPaginaLimpia()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>Actualizar Página</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Configuración de Envío Real de Correos (EmailJS) -->
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Configuración de Correo y Códigos de Recuperación</h5>
+                            <p class="text-slate-600 leading-relaxed">
+                                Correo exclusivo de administración: <strong class="text-slate-900">${escaparHTML(ADMIN_MASTER_EMAIL)}</strong>. Protección antibloqueo activa (${SECURITY_MAX_ATTEMPTS} intentos máx. antes de bloqueo temporal).
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                <input type="text" id="admin-emailjs-public" value="${escaparHTML(appData.negocio.emailjsPublicKey || "")}" placeholder="EmailJS Public Key" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <input type="text" id="admin-emailjs-service" value="${escaparHTML(appData.negocio.emailjsServiceId || "")}" placeholder="EmailJS Service ID" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                <input type="text" id="admin-emailjs-template" value="${escaparHTML(appData.negocio.emailjsTemplateId || "")}" placeholder="EmailJS Template ID" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <input type="email" id="admin-recovery-email-cfg" value="${escaparHTML(ADMIN_MASTER_EMAIL)}" readonly class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-100 text-slate-600 font-semibold">
+                                <button type="button" onclick="guardarCorreoRecuperacionAdmin()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold cursor-pointer">Guardar EmailJS</button>
+                                <button type="button" onclick="probarEnvioCorreoAdmin()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">Probar Envío</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Respaldo y Restauración (JSON)</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="exportarRespaldoJSON()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold cursor-pointer">Descargar JSON</button>
+                                <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold cursor-pointer">
+                                    <span>Importar JSON</span>
+                                    <input type="file" accept=".json,application/json" onchange="importarRespaldoJSON(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="restablecerValoresFabrica()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Restablecer por defecto</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function calcularUsoAlmacenamientoBytes() {
+            let total = 0;
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i) || "";
+                    const v = localStorage.getItem(k) || "";
+                    total += (k.length + v.length) * 2;
+                }
+            } catch (err) {
+                return 0;
+            }
+            return total;
+        }
+
+        async function optimizarYLimpiarCache() {
+            try {
+                sessionStorage.clear();
+                if ("caches" in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map((k) => caches.delete(k)));
+                }
+                const clavesValidas = new Set([
+                    STORAGE_KEY_DATA,
+                    STORAGE_KEY_CLIENTS,
+                    STORAGE_KEY_SESSION,
+                    STORAGE_KEY_ADMIN_PASS,
+                    STORAGE_KEY_ORDERS,
+                    STORAGE_KEY_SECURITY
+                ]);
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const key = localStorage.key(i);
+                    if (key && !clavesValidas.has(key)) {
+                        localStorage.removeItem(key);
+                    }
+                }
+                guardarDatos();
+                guardarClientes();
+                guardarPedidos();
+                renderizarTabAdmin();
+                mostrarToast("Caché limpiada y almacenamiento optimizado.", "success");
+            } catch (err) {
+                mostrarToast("Caché local depurada.", "info");
+            }
+        }
+
+        function recargarPaginaLimpia() {
+            mostrarToast("Actualizando aplicación...", "info");
+            setTimeout(() => {
+                window.location.reload();
+            }, 350);
+        }
+
+        function cambiarSubTabPedidosAdmin(subTab) {
+            adminOrdersSubTab = subTab;
+            renderizarTabAdmin();
+        }
+
+        function cambiarEstadoPedidoAdmin(orderId, nuevoEstado) {
+            const idx = ordersData.findIndex((o) => o.id === orderId);
+            if (idx === -1) return;
+            ordersData[idx].estado = nuevoEstado;
+            guardarPedidos();
+            renderizarTabAdmin();
+            mostrarToast(`Estado del pedido actualizado a "${nuevoEstado}".`, "success");
+        }
+
+        function actualizarPagoPedidoAdmin(orderId, nuevoEstadoPago) {
+            const idx = ordersData.findIndex((o) => o.id === orderId);
+            if (idx === -1) return;
+            ordersData[idx].estadoPago = nuevoEstadoPago;
+            if (nuevoEstadoPago === "Cancelado") {
+                ordersData[idx].montoAbonado = Number(ordersData[idx].totalUSD) || 0;
+            } else if (nuevoEstadoPago === "Pendiente") {
+                ordersData[idx].montoAbonado = 0;
+            }
+            guardarPedidos();
+            renderizarTabAdmin();
+            mostrarToast(`Pago actualizado a "${nuevoEstadoPago}".`, "success");
+        }
+
+        function actualizarMontoAbonoAdmin(orderId, montoStr) {
+            const idx = ordersData.findIndex((o) => o.id === orderId);
+            if (idx === -1) return;
+            const total = Number(ordersData[idx].totalUSD) || 0;
+            const monto = Math.max(0, Math.min(total, Number(montoStr) || 0));
+            ordersData[idx].montoAbonado = monto;
+            if (monto >= total && total > 0) {
+                ordersData[idx].estadoPago = "Cancelado";
+            } else if (monto > 0) {
+                ordersData[idx].estadoPago = "Abono";
+            } else {
+                ordersData[idx].estadoPago = "Pendiente";
+            }
+            guardarPedidos();
+            renderizarTabAdmin();
+            mostrarToast("Abono actualizado.", "success");
+        }
+
+        function actualizarFacturaPedidoAdmin(orderId, numFactura) {
+            const idx = ordersData.findIndex((o) => o.id === orderId);
+            if (idx === -1) return;
+            ordersData[idx].numeroFactura = String(numFactura || "").trim().slice(0, 40);
+            guardarPedidos();
+            mostrarToast("Número de factura guardado.", "success");
+        }
+
+        function seleccionarTemaAdmin(temaKey) {
+            if (!TEMAS_FESTIVOS[temaKey]) return;
+            appData.temaActivo = temaKey;
+            appData.usarColoresPersonalizados = false;
+            guardarDatos();
+            renderizarTodo();
+            renderizarTabAdmin();
+            mostrarToast(`Tema aplicado: ${TEMAS_FESTIVOS[temaKey].nombre}`, "success");
+        }
+
+        function guardarAjustesGeneralesAdmin(e) {
+            e.preventDefault();
+            const waLimpio = limpiarTelefonoWhatsApp(document.getElementById("admin-negocio-wa").value);
+            if (waLimpio.length < 7) {
+                mostrarToast("Ingresa un número de WhatsApp válido (mínimo 7 dígitos con código de país).", "error");
+                return;
+            }
+
+            const correoContacto = document.getElementById("admin-negocio-correo").value.trim();
+            if (correoContacto && !esCorreoValido(correoContacto)) {
+                mostrarToast("Ingresa un correo de contacto válido.", "error");
+                return;
+            }
+
+            appData.negocio.nombre = document.getElementById("admin-negocio-nombre").value.trim() || appData.negocio.nombre;
+            appData.negocio.eslogan = document.getElementById("admin-negocio-eslogan").value.trim();
+            appData.logo.tituloPortada = document.getElementById("admin-logo-titulo").value.trim();
+            appData.logo.imagen = document.getElementById("admin-logo-url").value.trim() || appData.logo.imagen;
+            appData.logo.subtituloPortada = document.getElementById("admin-logo-subtitulo").value.trim();
+
+            appData.negocio.whatsapp = waLimpio;
+            appData.negocio.correo = correoContacto || ADMIN_MASTER_EMAIL;
+            appData.negocio.direccion = document.getElementById("admin-negocio-dir").value.trim();
+            appData.negocio.horario = document.getElementById("admin-negocio-horario").value.trim();
+
+            appData.negocio.monedaSecundariaActiva = document.getElementById("admin-moneda-activa").checked;
+            appData.negocio.tasaCambio = Math.max(0, Number(document.getElementById("admin-tasa-cambio").value) || 0);
+            appData.negocio.etiquetaMonedaSecundaria = document.getElementById("admin-etiqueta-moneda").value.trim() || "Bs.";
+
+            appData.usarColoresPersonalizados = document.getElementById("admin-usar-colores-custom").checked;
+            appData.colores.primario = document.getElementById("admin-color-primario").value;
+            appData.colores.primarioClaro = document.getElementById("admin-color-claro").value;
+            appData.colores.acento = document.getElementById("admin-color-acento").value;
+            appData.colores.fondo = document.getElementById("admin-color-fondo").value;
+
+            guardarDatos();
+            renderizarTodo();
+            renderizarTabAdmin();
+            mostrarToast("Ajustes generales y número de WhatsApp guardados.", "success");
+        }
+
+        function subirImagenAInput(event, inputId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith("image/")) {
+                mostrarToast("Selecciona un archivo de imagen válido.", "error");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxSide || h > maxSide) {
+                        if (w > h) {
+                            h = Math.round((h * maxSide) / w);
+                            w = maxSide;
+                        } else {
+                            w = Math.round((w * maxSide) / h);
+                            h = maxSide;
+                        }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    if (ctx) {
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const compressed = canvas.toDataURL("image/jpeg", 0.78);
+                        const target = document.getElementById(inputId);
+                        if (target) {
+                            target.value = compressed;
+                            mostrarToast("Imagen optimizada y cargada.", "success");
+                        }
+                    }
+                };
+                if (typeof reader.result === "string") {
+                    img.src = reader.result;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function guardarProductoAdmin(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("prod-nombre").value.trim();
+            const categoria = document.getElementById("prod-categoria").value;
+            const precioUSD = Math.max(0, Number(document.getElementById("prod-precio").value) || 0);
+            const unidad = document.getElementById("prod-unidad").value.trim() || "unidad";
+            const badge = document.getElementById("prod-badge").value.trim();
+            const descripcion = document.getElementById("prod-desc").value.trim();
+            const imagen = document.getElementById("prod-imagen").value.trim() || "https://placehold.co/600x450/0C4A6E/FFFFFF?text=Producto";
+
+            if (editingProductId) {
+                const idx = appData.productos.findIndex((p) => p.id === editingProductId);
+                if (idx !== -1) {
+                    appData.productos[idx] = { ...appData.productos[idx], nombre, categoria, precioUSD, unidad, badge, descripcion, imagen };
+                }
+                editingProductId = null;
+                mostrarToast("Producto actualizado.", "success");
+            } else {
+                appData.productos.unshift({
+                    id: `prod-${Date.now()}`,
+                    nombre,
+                    categoria,
+                    precioUSD,
+                    unidad,
+                    badge,
+                    descripcion,
+                    imagen
+                });
+                mostrarToast("Producto agregado al catálogo.", "success");
+            }
+
+            guardarDatos();
+            renderizarCatalogo();
+            renderizarTabAdmin();
+        }
+
+        function editarProductoAdmin(id) {
+            editingProductId = id;
+            renderizarTabAdmin();
+        }
+
+        function cancelarEdicionProducto() {
+            editingProductId = null;
+            renderizarTabAdmin();
+        }
+
+        function eliminarProductoAdmin(id) {
+            appData.productos = appData.productos.filter((p) => p.id !== id);
+            if (editingProductId === id) editingProductId = null;
+            guardarDatos();
+            renderizarCatalogo();
+            renderizarTabAdmin();
+            mostrarToast("Producto eliminado.", "info");
+        }
+
+        function guardarPortadaYServiciosAdmin(e) {
+            e.preventDefault();
+            appData.hero.badge = document.getElementById("hero-badge-input").value.trim();
+            appData.hero.titulo = document.getElementById("hero-titulo-input").value.trim();
+            appData.hero.subtitulo = document.getElementById("hero-subtitulo-input").value.trim();
+            appData.hero.imagen = document.getElementById("hero-imagen-input").value.trim() || appData.hero.imagen;
+
+            appData.beneficios.forEach((b, idx) => {
+                const tEl = document.getElementById(`ben-titulo-${idx}`);
+                const dEl = document.getElementById(`ben-desc-${idx}`);
+                if (tEl) b.titulo = tEl.value.trim();
+                if (dEl) b.descripcion = dEl.value.trim();
+            });
+
+            guardarDatos();
+            renderizarTodo();
+            mostrarToast("Portada y servicios actualizados.", "success");
+        }
+
+        function guardarCorreoRecuperacionAdmin() {
+            appData.negocio.correoRecuperacionAdmin = ADMIN_MASTER_EMAIL;
+            appData.negocio.emailjsPublicKey = (document.getElementById("admin-emailjs-public")?.value || "").trim();
+            appData.negocio.emailjsServiceId = (document.getElementById("admin-emailjs-service")?.value || "").trim();
+            appData.negocio.emailjsTemplateId = (document.getElementById("admin-emailjs-template")?.value || "").trim();
+            guardarDatos();
+            mostrarToast("Configuración de EmailJS y correo guardada.", "success");
+        }
+
+        async function probarEnvioCorreoAdmin() {
+            mostrarToast("Enviando correo de prueba a " + ADMIN_MASTER_EMAIL + "...", "info");
+            const res = await despacharCodigoPorCorreo(ADMIN_MASTER_EMAIL, "PRUEBA-OK", "Administrador");
+            mostrarToast(
+                res.enviadoAutomatico
+                    ? `Correo de prueba enviado vía ${res.metodo}. Revisa Recibidos o Spam (la primera vez puede pedir confirmar el correo).`
+                    : "Se abrió tu cliente de correo local para completar el envío.",
+                "success"
+            );
+        }
+
+        function exportarRespaldoJSON() {
+            try {
+                const payload = {
+                    version: "v4",
+                    exportadoEn: new Date().toISOString(),
+                    appData,
+                    clientsData,
+                    ordersData
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "respaldo-lucia-gabriela.json";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                mostrarToast("Respaldo JSON descargado.", "success");
+            } catch (err) {
+                mostrarToast("No se pudo exportar el respaldo.", "error");
+            }
+        }
+
+        function importarRespaldoJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || "{}"));
+                    if (parsed.appData) {
+                        appData = {
+                            ...clonarSeguro(DATOS_DEFAULT),
+                            ...parsed.appData,
+                            negocio: {
+                                ...clonarSeguro(DATOS_DEFAULT.negocio),
+                                ...(parsed.appData.negocio || {}),
+                                correoRecuperacionAdmin: ADMIN_MASTER_EMAIL
+                            }
+                        };
+                        guardarDatos();
+                    }
+                    if (Array.isArray(parsed.clientsData)) {
+                        clientsData = parsed.clientsData;
+                        guardarClientes();
+                    }
+                    if (Array.isArray(parsed.ordersData)) {
+                        ordersData = parsed.ordersData;
+                        guardarPedidos();
+                    }
+                    renderizarTodo();
+                    renderizarTabAdmin();
+                    mostrarToast("Respaldo importado con éxito.", "success");
+                } catch (err) {
+                    mostrarToast("El archivo JSON no es válido.", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function restablecerValoresFabrica() {
+            appData = clonarSeguro(DATOS_DEFAULT);
+            guardarDatos();
+            renderizarTodo();
+            renderizarTabAdmin();
+            mostrarToast("Valores por defecto restaurados.", "info");
+        }
+
+        function renderizarTodo() {
+            aplicarEstilosGlobales();
+            renderizarMarcaYPortada();
+            renderizarBeneficios();
+            renderizarFiltrosCategoria();
+            renderizarCatalogo();
+            renderizarPieDePagina();
+            actualizarEstadoClienteUI();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const searchInput = document.getElementById("catalog-search");
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    searchQuery = e.target.value || "";
+                    renderizarCatalogo();
+                });
+            }
+            renderizarTodo();
+        });
+    </script>
+</body>
+</html>
