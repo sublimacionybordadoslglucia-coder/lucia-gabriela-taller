@@ -11,6 +11,136 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "lucia-gabriela-sublimacion-bordados";
+        let db = null;
+        let auth = null;
+        let currentCloudUser = null;
+        let cloudUnsubscribeData = null;
+        let cloudUnsubscribeOrders = null;
+
+        window.cloudSync = {
+            enabled: false,
+            statusText: "Modo local (sin configuración en la nube)"
+        };
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                    window.cloudSync = {
+                        enabled: false,
+                        statusText: "Modo local en este navegador"
+                    };
+                    return;
+                }
+
+                const firebaseConfig = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+                if (!firebaseConfig || !firebaseConfig.apiKey) {
+                    window.cloudSync = {
+                        enabled: false,
+                        statusText: "Modo local en este navegador"
+                    };
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentCloudUser = auth.currentUser;
+                if (!currentCloudUser) return;
+
+                window.cloudSync = {
+                    enabled: true,
+                    statusText: `Sincronización en la nube activa (ID: ${currentCloudUser.uid})`
+                };
+
+                const storeDocRef = doc(db, "artifacts", appId, "public", "data", "storeConfig", "main");
+                const initialSnap = await getDoc(storeDocRef);
+                if (initialSnap.exists()) {
+                    window.aplicarDatosDesdeNube(initialSnap.data());
+                } else if (window.appData) {
+                    await setDoc(storeDocRef, JSON.parse(JSON.stringify(window.appData)));
+                }
+
+                if (cloudUnsubscribeData) cloudUnsubscribeData();
+                cloudUnsubscribeData = onSnapshot(
+                    storeDocRef,
+                    (snap) => {
+                        if (snap.exists()) {
+                            window.aplicarDatosDesdeNube(snap.data());
+                        }
+                    },
+                    () => {
+                        // Error manejado silenciosamente sin romper la UI
+                    }
+                );
+
+                const ordersColRef = collection(db, "artifacts", appId, "public", "data", "orders");
+                if (cloudUnsubscribeOrders) cloudUnsubscribeOrders();
+                cloudUnsubscribeOrders = onSnapshot(
+                    ordersColRef,
+                    (snapshot) => {
+                        const lista = [];
+                        snapshot.forEach((docSnap) => {
+                            lista.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        lista.sort((a, b) => (Number(b.timestamp || 0) - Number(a.timestamp || 0)));
+                        if (typeof window.aplicarPedidosDesdeNube === "function") {
+                            window.aplicarPedidosDesdeNube(lista);
+                        }
+                    },
+                    () => {
+                        // Error manejado silenciosamente
+                    }
+                );
+
+                if (typeof window.renderizarTabAdmin === "function" && window.adminActiveTab === "sistema") {
+                    window.renderizarTabAdmin();
+                }
+            } catch (err) {
+                window.cloudSync = {
+                    enabled: false,
+                    statusText: "Modo local (sin conexión a la nube)"
+                };
+            }
+        }
+
+        window.guardarDatosEnNube = async function (dataObj) {
+            if (!db || !currentCloudUser || !window.cloudSync?.enabled) return;
+            try {
+                const storeDocRef = doc(db, "artifacts", appId, "public", "data", "storeConfig", "main");
+                await setDoc(storeDocRef, JSON.parse(JSON.stringify(dataObj)));
+            } catch (err) {
+                // Mantiene respaldo local si ocurre algún fallo
+            }
+        };
+
+        window.guardarPedidoEnNube = async function (pedidoObj) {
+            if (!db || !currentCloudUser || !window.cloudSync?.enabled) return;
+            try {
+                const docId = String(pedidoObj.id || `ped-${Date.now()}`);
+                const orderDocRef = doc(db, "artifacts", appId, "public", "data", "orders", docId);
+                await setDoc(orderDocRef, JSON.parse(JSON.stringify({ ...pedidoObj, id: docId })));
+            } catch (err) {
+                // Mantiene respaldo local
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initCloudSync();
+        });
+    </script>
     <script>
         if (typeof tailwind !== 'undefined') {
             tailwind.config = {
@@ -821,6 +951,9 @@
         function guardarDatos() {
             try {
                 localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData));
+                if (typeof window.guardarDatosEnNube === "function") {
+                    window.guardarDatosEnNube(appData);
+                }
             } catch (err) {
                 mostrarToast("Almacenamiento lleno. Usa 'Optimizar y Limpiar Caché' en el panel.", "error");
             }
@@ -857,8 +990,45 @@
         function guardarPedidos() {
             try {
                 localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(ordersData));
+                if (typeof window.guardarPedidoEnNube === "function" && ordersData[0]) {
+                    window.guardarPedidoEnNube(ordersData[0]);
+                }
             } catch (err) {
                 mostrarToast("Error al guardar pedidos.", "error");
+            }
+        }
+
+        function aplicarDatosDesdeNube(cloudData) {
+            if (!cloudData || typeof cloudData !== "object") return;
+            appData = {
+                ...clonarSeguro(DATOS_DEFAULT),
+                ...cloudData,
+                negocio: { ...clonarSeguro(DATOS_DEFAULT.negocio), ...(cloudData.negocio || {}) },
+                logo: { ...clonarSeguro(DATOS_DEFAULT.logo), ...(cloudData.logo || {}) },
+                colores: { ...clonarSeguro(DATOS_DEFAULT.colores), ...(cloudData.colores || {}) },
+                hero: { ...clonarSeguro(DATOS_DEFAULT.hero), ...(cloudData.hero || {}) },
+                beneficios: Array.isArray(cloudData.beneficios) && cloudData.beneficios.length ? cloudData.beneficios : clonarSeguro(DATOS_DEFAULT.beneficios),
+                categorias: Array.isArray(cloudData.categorias) && cloudData.categorias.length ? cloudData.categorias : clonarSeguro(DATOS_DEFAULT.categorias),
+                productos: Array.isArray(cloudData.productos) ? cloudData.productos : clonarSeguro(DATOS_DEFAULT.productos)
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData));
+            } catch (err) {
+                // Ignorar si hay restricción de cuota
+            }
+            renderizarTodo();
+        }
+
+        function aplicarPedidosDesdeNube(cloudOrders) {
+            if (!Array.isArray(cloudOrders) || !cloudOrders.length) return;
+            ordersData = cloudOrders;
+            try {
+                localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(ordersData));
+            } catch (err) {
+                // Ignorar
+            }
+            if (adminActiveTab === "pedidos" && adminUnlocked) {
+                renderizarTabAdmin();
             }
         }
 
@@ -1591,8 +1761,9 @@
             const notas = (document.getElementById("pedido-notas")?.value || "").trim().slice(0, 500);
             const totalUSD = (Number(producto.precioUSD) || 0) * cantidad;
 
-            ordersData.unshift({
+            const nuevoPedido = {
                 id: `ped-${Date.now()}`,
+                timestamp: Date.now(),
                 fecha: new Date().toLocaleString(),
                 clienteNombre: cliente.nombre,
                 clienteEmail: cliente.email,
@@ -1609,8 +1780,12 @@
                 estadoPago: "Pendiente",
                 montoAbonado: 0,
                 numeroFactura: ""
-            });
+            };
+            ordersData.unshift(nuevoPedido);
             guardarPedidos();
+            if (typeof window.guardarPedidoEnNube === "function") {
+                window.guardarPedidoEnNube(nuevoPedido);
+            }
             renderizarContenidoCliente();
             mostrarToast("¡Pedido registrado! Puedes ver su estado aquí mismo.", "success");
         }
@@ -2383,9 +2558,19 @@
                 const usoBytes = calcularUsoAlmacenamientoBytes();
                 const usoKB = (usoBytes / 1024).toFixed(1);
                 const porcentajeUso = Math.min(100, Math.round((usoBytes / (5 * 1024 * 1024)) * 100));
+                const syncStatus = window.cloudSync?.statusText || "Modo local en este navegador";
 
                 container.innerHTML = `
                     <div class="space-y-4 text-xs">
+                        <!-- Estado de Sincronización entre Dispositivos -->
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-1.5">
+                            <h5 class="font-display font-bold text-sm text-slate-900">Sincronización entre Dispositivos</h5>
+                            <p class="text-slate-700 font-medium">${escaparHTML(syncStatus)}</p>
+                            <p class="text-slate-600 leading-relaxed">
+                                Cuando subes un archivo <code>.html</code> suelto a un hosting sin base de datos conectada, cada teléfono o computadora guarda en su propio navegador (<code>localStorage</code>). Al conectarlo a la nube o subir el JSON actualizado en tu archivo, todos ven los mismos productos e imágenes.
+                            </p>
+                        </div>
+
                         <!-- Optimización de Memoria y Limpieza de Caché -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
